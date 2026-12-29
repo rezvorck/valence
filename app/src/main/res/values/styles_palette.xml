@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<style name="Dialog.Palette0.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_0</item>
+		<item name="android:colorPrimary">@color/palette_0</item>
+		<item name="android:colorControlActivated">@color/palette_0</item>
+	</style>
+	<style name="Dialog.Palette0.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_0_night</item>
+		<item name="android:colorPrimary">@color/palette_0</item>
+		<item name="android:colorControlActivated">@color/palette_0_night</item>
+	</style>
+	<style name="Theme.Palette0.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_0</item>
+		<item name="android:colorPrimaryDark">@color/palette_0_dark</item>
+		<item name="android:colorAccent">@color/palette_0</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_0_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_0_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette0.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette0.Light</item>
+	</style>
+	<style name="Theme.Palette0.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_0</item>
+		<item name="android:colorPrimaryDark">@color/palette_0_dark</item>
+		<item name="android:colorAccent">@color/palette_0_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_0_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_0_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette0.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette0.Dark</item>
+	</style>
+	<style name="Dialog.Palette1.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_1</item>
+		<item name="android:colorPrimary">@color/palette_1</item>
+		<item name="android:colorControlActivated">@color/palette_1</item>
+	</style>
+	<style name="Dialog.Palette1.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_1_night</item>
+		<item name="android:colorPrimary">@color/palette_1</item>
+		<item name="android:colorControlActivated">@color/palette_1_night</item>
+	</style>
+	<style name="Theme.Palette1.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_1</item>
+		<item name="android:colorPrimaryDark">@color/palette_1_dark</item>
+		<item name="android:colorAccent">@color/palette_1</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_1_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_1_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette1.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette1.Light</item>
+	</style>
+	<style name="Theme.Palette1.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_1</item>
+		<item name="android:colorPrimaryDark">@color/palette_1_dark</item>
+		<item name="android:colorAccent">@color/palette_1_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_1_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_1_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette1.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette1.Dark</item>
+	</style>
+	<style name="Dialog.Palette2.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_2</item>
+		<item name="android:colorPrimary">@color/palette_2</item>
+		<item name="android:colorControlActivated">@color/palette_2</item>
+	</style>
+	<style name="Dialog.Palette2.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_2_night</item>
+		<item name="android:colorPrimary">@color/palette_2</item>
+		<item name="android:colorControlActivated">@color/palette_2_night</item>
+	</style>
+	<style name="Theme.Palette2.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_2</item>
+		<item name="android:colorPrimaryDark">@color/palette_2_dark</item>
+		<item name="android:colorAccent">@color/palette_2</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_2_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_2_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette2.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette2.Light</item>
+	</style>
+	<style name="Theme.Palette2.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_2</item>
+		<item name="android:colorPrimaryDark">@color/palette_2_dark</item>
+		<item name="android:colorAccent">@color/palette_2_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_2_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_2_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette2.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette2.Dark</item>
+	</style>
+	<style name="Dialog.Palette3.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_3</item>
+		<item name="android:colorPrimary">@color/palette_3</item>
+		<item name="android:colorControlActivated">@color/palette_3</item>
+	</style>
+	<style name="Dialog.Palette3.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_3_night</item>
+		<item name="android:colorPrimary">@color/palette_3</item>
+		<item name="android:colorControlActivated">@color/palette_3_night</item>
+	</style>
+	<style name="Theme.Palette3.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_3</item>
+		<item name="android:colorPrimaryDark">@color/palette_3_dark</item>
+		<item name="android:colorAccent">@color/palette_3</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_3_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_3_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette3.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette3.Light</item>
+	</style>
+	<style name="Theme.Palette3.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_3</item>
+		<item name="android:colorPrimaryDark">@color/palette_3_dark</item>
+		<item name="android:colorAccent">@color/palette_3_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_3_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_3_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette3.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette3.Dark</item>
+	</style>
+	<style name="Dialog.Palette4.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_4</item>
+		<item name="android:colorPrimary">@color/palette_4</item>
+		<item name="android:colorControlActivated">@color/palette_4</item>
+	</style>
+	<style name="Dialog.Palette4.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_4_night</item>
+		<item name="android:colorPrimary">@color/palette_4</item>
+		<item name="android:colorControlActivated">@color/palette_4_night</item>
+	</style>
+	<style name="Theme.Palette4.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_4</item>
+		<item name="android:colorPrimaryDark">@color/palette_4_dark</item>
+		<item name="android:colorAccent">@color/palette_4</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_4_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_4_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette4.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette4.Light</item>
+	</style>
+	<style name="Theme.Palette4.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_4</item>
+		<item name="android:colorPrimaryDark">@color/palette_4_dark</item>
+		<item name="android:colorAccent">@color/palette_4_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_4_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_4_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette4.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette4.Dark</item>
+	</style>
+	<style name="Dialog.Palette5.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_5</item>
+		<item name="android:colorPrimary">@color/palette_5</item>
+		<item name="android:colorControlActivated">@color/palette_5</item>
+	</style>
+	<style name="Dialog.Palette5.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_5_night</item>
+		<item name="android:colorPrimary">@color/palette_5</item>
+		<item name="android:colorControlActivated">@color/palette_5_night</item>
+	</style>
+	<style name="Theme.Palette5.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_5</item>
+		<item name="android:colorPrimaryDark">@color/palette_5_dark</item>
+		<item name="android:colorAccent">@color/palette_5</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_5_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_5_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette5.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette5.Light</item>
+	</style>
+	<style name="Theme.Palette5.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_5</item>
+		<item name="android:colorPrimaryDark">@color/palette_5_dark</item>
+		<item name="android:colorAccent">@color/palette_5_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_5_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_5_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette5.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette5.Dark</item>
+	</style>
+	<style name="Dialog.Palette6.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_6</item>
+		<item name="android:colorPrimary">@color/palette_6</item>
+		<item name="android:colorControlActivated">@color/palette_6</item>
+	</style>
+	<style name="Dialog.Palette6.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_6_night</item>
+		<item name="android:colorPrimary">@color/palette_6</item>
+		<item name="android:colorControlActivated">@color/palette_6_night</item>
+	</style>
+	<style name="Theme.Palette6.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_6</item>
+		<item name="android:colorPrimaryDark">@color/palette_6_dark</item>
+		<item name="android:colorAccent">@color/palette_6</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_6_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_6_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette6.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette6.Light</item>
+	</style>
+	<style name="Theme.Palette6.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_6</item>
+		<item name="android:colorPrimaryDark">@color/palette_6_dark</item>
+		<item name="android:colorAccent">@color/palette_6_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_6_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_6_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette6.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette6.Dark</item>
+	</style>
+	<style name="Dialog.Palette7.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_7</item>
+		<item name="android:colorPrimary">@color/palette_7</item>
+		<item name="android:colorControlActivated">@color/palette_7</item>
+	</style>
+	<style name="Dialog.Palette7.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_7_night</item>
+		<item name="android:colorPrimary">@color/palette_7</item>
+		<item name="android:colorControlActivated">@color/palette_7_night</item>
+	</style>
+	<style name="Theme.Palette7.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_7</item>
+		<item name="android:colorPrimaryDark">@color/palette_7_dark</item>
+		<item name="android:colorAccent">@color/palette_7</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_7_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_7_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette7.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette7.Light</item>
+	</style>
+	<style name="Theme.Palette7.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_7</item>
+		<item name="android:colorPrimaryDark">@color/palette_7_dark</item>
+		<item name="android:colorAccent">@color/palette_7_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_7_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_7_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette7.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette7.Dark</item>
+	</style>
+	<style name="Dialog.Palette8.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_8</item>
+		<item name="android:colorPrimary">@color/palette_8</item>
+		<item name="android:colorControlActivated">@color/palette_8</item>
+	</style>
+	<style name="Dialog.Palette8.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_8_night</item>
+		<item name="android:colorPrimary">@color/palette_8</item>
+		<item name="android:colorControlActivated">@color/palette_8_night</item>
+	</style>
+	<style name="Theme.Palette8.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_8</item>
+		<item name="android:colorPrimaryDark">@color/palette_8_dark</item>
+		<item name="android:colorAccent">@color/palette_8</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_8_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_8_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette8.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette8.Light</item>
+	</style>
+	<style name="Theme.Palette8.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_8</item>
+		<item name="android:colorPrimaryDark">@color/palette_8_dark</item>
+		<item name="android:colorAccent">@color/palette_8_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_8_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_8_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette8.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette8.Dark</item>
+	</style>
+	<style name="Dialog.Palette9.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_9</item>
+		<item name="android:colorPrimary">@color/palette_9</item>
+		<item name="android:colorControlActivated">@color/palette_9</item>
+	</style>
+	<style name="Dialog.Palette9.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_9_night</item>
+		<item name="android:colorPrimary">@color/palette_9</item>
+		<item name="android:colorControlActivated">@color/palette_9_night</item>
+	</style>
+	<style name="Theme.Palette9.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_9</item>
+		<item name="android:colorPrimaryDark">@color/palette_9_dark</item>
+		<item name="android:colorAccent">@color/palette_9</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_9_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_9_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette9.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette9.Light</item>
+	</style>
+	<style name="Theme.Palette9.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_9</item>
+		<item name="android:colorPrimaryDark">@color/palette_9_dark</item>
+		<item name="android:colorAccent">@color/palette_9_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_9_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_9_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette9.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette9.Dark</item>
+	</style>
+	<style name="Dialog.Palette10.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_10</item>
+		<item name="android:colorPrimary">@color/palette_10</item>
+		<item name="android:colorControlActivated">@color/palette_10</item>
+	</style>
+	<style name="Dialog.Palette10.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_10_night</item>
+		<item name="android:colorPrimary">@color/palette_10</item>
+		<item name="android:colorControlActivated">@color/palette_10_night</item>
+	</style>
+	<style name="Theme.Palette10.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_10</item>
+		<item name="android:colorPrimaryDark">@color/palette_10_dark</item>
+		<item name="android:colorAccent">@color/palette_10</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_10_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_10_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette10.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette10.Light</item>
+	</style>
+	<style name="Theme.Palette10.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_10</item>
+		<item name="android:colorPrimaryDark">@color/palette_10_dark</item>
+		<item name="android:colorAccent">@color/palette_10_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_10_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_10_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette10.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette10.Dark</item>
+	</style>
+	<style name="Dialog.Palette11.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_11</item>
+		<item name="android:colorPrimary">@color/palette_11</item>
+		<item name="android:colorControlActivated">@color/palette_11</item>
+	</style>
+	<style name="Dialog.Palette11.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_11_night</item>
+		<item name="android:colorPrimary">@color/palette_11</item>
+		<item name="android:colorControlActivated">@color/palette_11_night</item>
+	</style>
+	<style name="Theme.Palette11.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_11</item>
+		<item name="android:colorPrimaryDark">@color/palette_11_dark</item>
+		<item name="android:colorAccent">@color/palette_11</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_11_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_11_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette11.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette11.Light</item>
+	</style>
+	<style name="Theme.Palette11.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_11</item>
+		<item name="android:colorPrimaryDark">@color/palette_11_dark</item>
+		<item name="android:colorAccent">@color/palette_11_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_11_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_11_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette11.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette11.Dark</item>
+	</style>
+	<style name="Dialog.Palette12.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_12</item>
+		<item name="android:colorPrimary">@color/palette_12</item>
+		<item name="android:colorControlActivated">@color/palette_12</item>
+	</style>
+	<style name="Dialog.Palette12.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_12_night</item>
+		<item name="android:colorPrimary">@color/palette_12</item>
+		<item name="android:colorControlActivated">@color/palette_12_night</item>
+	</style>
+	<style name="Theme.Palette12.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_12</item>
+		<item name="android:colorPrimaryDark">@color/palette_12_dark</item>
+		<item name="android:colorAccent">@color/palette_12</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_12_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_12_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette12.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette12.Light</item>
+	</style>
+	<style name="Theme.Palette12.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_12</item>
+		<item name="android:colorPrimaryDark">@color/palette_12_dark</item>
+		<item name="android:colorAccent">@color/palette_12_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_12_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_12_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette12.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette12.Dark</item>
+	</style>
+	<style name="Dialog.Palette13.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_13</item>
+		<item name="android:colorPrimary">@color/palette_13</item>
+		<item name="android:colorControlActivated">@color/palette_13</item>
+	</style>
+	<style name="Dialog.Palette13.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_13_night</item>
+		<item name="android:colorPrimary">@color/palette_13</item>
+		<item name="android:colorControlActivated">@color/palette_13_night</item>
+	</style>
+	<style name="Theme.Palette13.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_13</item>
+		<item name="android:colorPrimaryDark">@color/palette_13_dark</item>
+		<item name="android:colorAccent">@color/palette_13</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_13_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_13_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette13.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette13.Light</item>
+	</style>
+	<style name="Theme.Palette13.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_13</item>
+		<item name="android:colorPrimaryDark">@color/palette_13_dark</item>
+		<item name="android:colorAccent">@color/palette_13_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_13_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_13_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette13.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette13.Dark</item>
+	</style>
+	<style name="Dialog.Palette14.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_14</item>
+		<item name="android:colorPrimary">@color/palette_14</item>
+		<item name="android:colorControlActivated">@color/palette_14</item>
+	</style>
+	<style name="Dialog.Palette14.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_14_night</item>
+		<item name="android:colorPrimary">@color/palette_14</item>
+		<item name="android:colorControlActivated">@color/palette_14_night</item>
+	</style>
+	<style name="Theme.Palette14.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_14</item>
+		<item name="android:colorPrimaryDark">@color/palette_14_dark</item>
+		<item name="android:colorAccent">@color/palette_14</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_14_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_14_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette14.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette14.Light</item>
+	</style>
+	<style name="Theme.Palette14.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_14</item>
+		<item name="android:colorPrimaryDark">@color/palette_14_dark</item>
+		<item name="android:colorAccent">@color/palette_14_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_14_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_14_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette14.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette14.Dark</item>
+	</style>
+	<style name="Dialog.Palette15.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_15</item>
+		<item name="android:colorPrimary">@color/palette_15</item>
+		<item name="android:colorControlActivated">@color/palette_15</item>
+	</style>
+	<style name="Dialog.Palette15.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_15_night</item>
+		<item name="android:colorPrimary">@color/palette_15</item>
+		<item name="android:colorControlActivated">@color/palette_15_night</item>
+	</style>
+	<style name="Theme.Palette15.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_15</item>
+		<item name="android:colorPrimaryDark">@color/palette_15_dark</item>
+		<item name="android:colorAccent">@color/palette_15</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_15_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_15_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette15.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette15.Light</item>
+	</style>
+	<style name="Theme.Palette15.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_15</item>
+		<item name="android:colorPrimaryDark">@color/palette_15_dark</item>
+		<item name="android:colorAccent">@color/palette_15_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_15_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_15_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette15.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette15.Dark</item>
+	</style>
+	<style name="Dialog.Palette16.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_16</item>
+		<item name="android:colorPrimary">@color/palette_16</item>
+		<item name="android:colorControlActivated">@color/palette_16</item>
+	</style>
+	<style name="Dialog.Palette16.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_16_night</item>
+		<item name="android:colorPrimary">@color/palette_16</item>
+		<item name="android:colorControlActivated">@color/palette_16_night</item>
+	</style>
+	<style name="Theme.Palette16.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_16</item>
+		<item name="android:colorPrimaryDark">@color/palette_16_dark</item>
+		<item name="android:colorAccent">@color/palette_16</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_16_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_16_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette16.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette16.Light</item>
+	</style>
+	<style name="Theme.Palette16.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_16</item>
+		<item name="android:colorPrimaryDark">@color/palette_16_dark</item>
+		<item name="android:colorAccent">@color/palette_16_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_16_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_16_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette16.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette16.Dark</item>
+	</style>
+	<style name="Dialog.Palette17.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_17</item>
+		<item name="android:colorPrimary">@color/palette_17</item>
+		<item name="android:colorControlActivated">@color/palette_17</item>
+	</style>
+	<style name="Dialog.Palette17.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_17_night</item>
+		<item name="android:colorPrimary">@color/palette_17</item>
+		<item name="android:colorControlActivated">@color/palette_17_night</item>
+	</style>
+	<style name="Theme.Palette17.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_17</item>
+		<item name="android:colorPrimaryDark">@color/palette_17_dark</item>
+		<item name="android:colorAccent">@color/palette_17</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_17_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_17_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette17.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette17.Light</item>
+	</style>
+	<style name="Theme.Palette17.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_17</item>
+		<item name="android:colorPrimaryDark">@color/palette_17_dark</item>
+		<item name="android:colorAccent">@color/palette_17_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_17_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_17_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette17.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette17.Dark</item>
+	</style>
+	<style name="Dialog.Palette18.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_18</item>
+		<item name="android:colorPrimary">@color/palette_18</item>
+		<item name="android:colorControlActivated">@color/palette_18</item>
+	</style>
+	<style name="Dialog.Palette18.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_18_night</item>
+		<item name="android:colorPrimary">@color/palette_18</item>
+		<item name="android:colorControlActivated">@color/palette_18_night</item>
+	</style>
+	<style name="Theme.Palette18.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_18</item>
+		<item name="android:colorPrimaryDark">@color/palette_18_dark</item>
+		<item name="android:colorAccent">@color/palette_18</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_18_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_18_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette18.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette18.Light</item>
+	</style>
+	<style name="Theme.Palette18.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_18</item>
+		<item name="android:colorPrimaryDark">@color/palette_18_dark</item>
+		<item name="android:colorAccent">@color/palette_18_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_18_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_18_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette18.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette18.Dark</item>
+	</style>
+	<style name="Dialog.Palette19.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_19</item>
+		<item name="android:colorPrimary">@color/palette_19</item>
+		<item name="android:colorControlActivated">@color/palette_19</item>
+	</style>
+	<style name="Dialog.Palette19.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_19_night</item>
+		<item name="android:colorPrimary">@color/palette_19</item>
+		<item name="android:colorControlActivated">@color/palette_19_night</item>
+	</style>
+	<style name="Theme.Palette19.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_19</item>
+		<item name="android:colorPrimaryDark">@color/palette_19_dark</item>
+		<item name="android:colorAccent">@color/palette_19</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_19_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_19_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette19.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette19.Light</item>
+	</style>
+	<style name="Theme.Palette19.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_19</item>
+		<item name="android:colorPrimaryDark">@color/palette_19_dark</item>
+		<item name="android:colorAccent">@color/palette_19_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_19_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_19_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette19.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette19.Dark</item>
+	</style>
+	<style name="Dialog.Palette20.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_20</item>
+		<item name="android:colorPrimary">@color/palette_20</item>
+		<item name="android:colorControlActivated">@color/palette_20</item>
+	</style>
+	<style name="Dialog.Palette20.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_20_night</item>
+		<item name="android:colorPrimary">@color/palette_20</item>
+		<item name="android:colorControlActivated">@color/palette_20_night</item>
+	</style>
+	<style name="Theme.Palette20.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_20</item>
+		<item name="android:colorPrimaryDark">@color/palette_20_dark</item>
+		<item name="android:colorAccent">@color/palette_20</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_20_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_20_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette20.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette20.Light</item>
+	</style>
+	<style name="Theme.Palette20.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_20</item>
+		<item name="android:colorPrimaryDark">@color/palette_20_dark</item>
+		<item name="android:colorAccent">@color/palette_20_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_20_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_20_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette20.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette20.Dark</item>
+	</style>
+	<style name="Dialog.Palette21.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_21</item>
+		<item name="android:colorPrimary">@color/palette_21</item>
+		<item name="android:colorControlActivated">@color/palette_21</item>
+	</style>
+	<style name="Dialog.Palette21.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_21_night</item>
+		<item name="android:colorPrimary">@color/palette_21</item>
+		<item name="android:colorControlActivated">@color/palette_21_night</item>
+	</style>
+	<style name="Theme.Palette21.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_21</item>
+		<item name="android:colorPrimaryDark">@color/palette_21_dark</item>
+		<item name="android:colorAccent">@color/palette_21</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_21_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_21_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette21.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette21.Light</item>
+	</style>
+	<style name="Theme.Palette21.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_21</item>
+		<item name="android:colorPrimaryDark">@color/palette_21_dark</item>
+		<item name="android:colorAccent">@color/palette_21_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_21_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_21_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette21.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette21.Dark</item>
+	</style>
+	<style name="Dialog.Palette22.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_22</item>
+		<item name="android:colorPrimary">@color/palette_22</item>
+		<item name="android:colorControlActivated">@color/palette_22</item>
+	</style>
+	<style name="Dialog.Palette22.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_22_night</item>
+		<item name="android:colorPrimary">@color/palette_22</item>
+		<item name="android:colorControlActivated">@color/palette_22_night</item>
+	</style>
+	<style name="Theme.Palette22.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_22</item>
+		<item name="android:colorPrimaryDark">@color/palette_22_dark</item>
+		<item name="android:colorAccent">@color/palette_22</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_22_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_22_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette22.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette22.Light</item>
+	</style>
+	<style name="Theme.Palette22.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_22</item>
+		<item name="android:colorPrimaryDark">@color/palette_22_dark</item>
+		<item name="android:colorAccent">@color/palette_22_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_22_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_22_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette22.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette22.Dark</item>
+	</style>
+	<style name="Dialog.Palette23.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/palette_23</item>
+		<item name="android:colorPrimary">@color/palette_23</item>
+		<item name="android:colorControlActivated">@color/palette_23</item>
+	</style>
+	<style name="Dialog.Palette23.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/palette_23_night</item>
+		<item name="android:colorPrimary">@color/palette_23</item>
+		<item name="android:colorControlActivated">@color/palette_23_night</item>
+	</style>
+	<style name="Theme.Palette23.Light" parent="Theme.Standard.Light">
+		<item name="android:colorPrimary">@color/palette_23</item>
+		<item name="android:colorPrimaryDark">@color/palette_23_dark</item>
+		<item name="android:colorAccent">@color/palette_23</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:statusBarColor">@color/palette_23_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_23_light</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette23.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette23.Light</item>
+	</style>
+	<style name="Theme.Palette23.Dark" parent="Theme.Standard.Dark">
+		<item name="android:colorPrimary">@color/palette_23</item>
+		<item name="android:colorPrimaryDark">@color/palette_23_dark</item>
+		<item name="android:colorAccent">@color/palette_23_night</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:statusBarColor">@color/palette_23_dark</item>
+		<item name="android:textColorSecondary">@color/text2_palette_23_dark</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Palette23.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Palette23.Dark</item>
+	</style>
+</resources>

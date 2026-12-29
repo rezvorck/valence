@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<style name="BaseTheme.Light" parent="android:Theme.Material.Light.NoActionBar">
+		<item name="android:alertDialogTheme">@style/Dialog.System.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.System.Light</item>
+		<item name="android:colorPrimary">@color/valence_accent</item>
+		<item name="android:colorPrimaryDark">@color/valence_accent_dark</item>
+		<item name="android:colorAccent">@color/valence_accent</item>
+		<item name="android:colorBackground">@color/bg_light</item>
+		<item name="android:windowBackground">@color/bg_light</item>
+		<item name="android:statusBarColor">@color/valence_accent_dark</item>
+		<item name="android:borderlessButtonStyle">@style/Borderless</item>
+		<item name="android:windowAnimationStyle">@style/Animation.App</item>
+		<item name="android:textAppearanceSmall">@style/TextAppearance.App.Small</item>
+		<item name="android:textAppearanceMedium">@style/TextAppearance.App.Medium</item>
+		<item name="android:textAppearanceLarge">@style/TextAppearance.App.Large</item>
+	</style>
+
+	<style name="BaseTheme.Dark" parent="android:Theme.Material.NoActionBar">
+		<item name="android:alertDialogTheme">@style/Dialog.System.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.System.Dark</item>
+		<item name="android:colorPrimary">@color/valence_accent_dark</item>
+		<item name="android:colorPrimaryDark">@color/valence_accent_dark</item>
+		<item name="android:colorAccent">@color/valence_accent</item>
+		<item name="android:colorBackground">@color/bg_dark</item>
+		<item name="android:windowBackground">@color/bg_dark</item>
+		<item name="android:statusBarColor">@color/valence_accent_dark</item>
+		<item name="android:borderlessButtonStyle">@style/Borderless</item>
+		<item name="android:windowAnimationStyle">@style/Animation.App</item>
+		<item name="android:textAppearanceSmall">@style/TextAppearance.App.Small</item>
+		<item name="android:textAppearanceMedium">@style/TextAppearance.App.Medium</item>
+		<item name="android:textAppearanceLarge">@style/TextAppearance.App.Large</item>
+	</style>
+
+	<style name="Dialog.Light" parent="android:Theme.Material.Light.Dialog.Alert">
+		<item name="android:windowBackground">@drawable/bg_dialog</item>
+		<item name="android:windowContentOverlay">@null</item>
+		<item name="android:windowNoTitle">true</item>
+		<item name="android:windowIsFloating">true</item>
+		<item name="android:windowMinWidthMajor">@android:dimen/dialog_min_width_major</item>
+		<item name="android:windowMinWidthMinor">88%</item>
+		<item name="android:windowAnimationStyle">@style/Animation.App.Dialog</item>
+		<item name="android:buttonBarPositiveButtonStyle">@style/Dialog.Button</item>
+		<item name="android:buttonBarNegativeButtonStyle">@style/Dialog.Button</item>
+		<item name="android:buttonBarNeutralButtonStyle">@style/Dialog.Button</item>
+	</style>
+
+	<style name="Dialog.System.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/valence_accent</item>
+		<item name="android:colorPrimary">@color/valence_accent</item>
+		<item name="android:colorControlActivated">@color/valence_accent</item>
+	</style>
+	<style name="Dialog.System.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/valence_accent</item>
+		<item name="android:colorPrimary">@color/valence_accent_dark</item>
+		<item name="android:colorControlActivated">@color/valence_accent</item>
+	</style>
+	<style name="Dialog.Standard.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@color/accent_standard</item>
+		<item name="android:colorPrimary">@color/accent_standard</item>
+		<item name="android:colorControlActivated">@color/accent_standard</item>
+	</style>
+	<style name="Dialog.Standard.Dark" parent="Dialog.Dark">
+		<item name="android:colorAccent">@color/accent_standard_night</item>
+		<item name="android:colorPrimary">@color/accent_standard</item>
+		<item name="android:colorControlActivated">@color/accent_standard_night</item>
+	</style>
+	<style name="Dialog.Dark" parent="android:Theme.Material.Dialog.Alert">
+		<item name="android:windowBackground">@drawable/bg_dialog</item>
+		<item name="android:windowContentOverlay">@null</item>
+		<item name="android:windowNoTitle">true</item>
+		<item name="android:windowIsFloating">true</item>
+		<item name="android:windowMinWidthMajor">@android:dimen/dialog_min_width_major</item>
+		<item name="android:windowMinWidthMinor">88%</item>
+		<item name="android:windowAnimationStyle">@style/Animation.App.Dialog</item>
+		<item name="android:buttonBarPositiveButtonStyle">@style/Dialog.Button</item>
+		<item name="android:buttonBarNegativeButtonStyle">@style/Dialog.Button</item>
+		<item name="android:buttonBarNeutralButtonStyle">@style/Dialog.Button</item>
+	</style>
+
+	<style name="Animation.App" parent="@android:style/Animation.Activity">
+		<item name="android:activityOpenEnterAnimation">@anim/activity_open_enter</item>
+		<item name="android:activityOpenExitAnimation">@anim/activity_open_exit</item>
+		<item name="android:activityCloseEnterAnimation">@anim/activity_close_enter</item>
+		<item name="android:activityCloseExitAnimation">@anim/activity_close_exit</item>
+	</style>
+
+	<style name="Animation.App.Dialog" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/dialog_open</item>
+		<item name="android:windowExitAnimation">@anim/dialog_close</item>
+	</style>
+	<style name="Animation.Sheet" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/sheet_in</item>
+		<item name="android:windowExitAnimation">@anim/sheet_out</item>
+	</style>
+
+	<style name="Animation.Menu" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/menu_in</item>
+		<item name="android:windowExitAnimation">@anim/menu_out</item>
+	</style>
+
+	<style name="TextAppearance.App.Small" parent="android:TextAppearance.Material.Small">
+		<item name="android:textSize">14sp</item>
+	</style>
+
+	<style name="TextAppearance.App.Medium" parent="android:TextAppearance.Material.Medium">
+		<item name="android:textSize">16sp</item>
+	</style>
+
+	<style name="TextAppearance.App.Large" parent="android:TextAppearance.Material.Large">
+		<item name="android:textSize">20sp</item>
+	</style>
+
+	<style name="TextAppearance.App.Title" parent="TextAppearance.App.Large">
+		<item name="android:textSize">22sp</item>
+		<item name="android:textStyle">bold</item>
+	</style>
+
+	<style name="Theme.App" parent="BaseTheme.Light" />
+
+	<style name="Borderless" parent="@android:style/Widget.Material.Button.Borderless">
+		<item name="android:textAllCaps">false</item>
+	</style>
+	<style name="Dialog.Button" parent="@android:style/Widget.Material.Button.Borderless">
+		<item name="android:textAllCaps">false</item>
+		<item name="android:textColor">@color/button_text_accent</item>
+	</style>
+
+	<style name="Theme.Standard.Light" parent="BaseTheme.Light">
+		<item name="android:alertDialogTheme">@style/Dialog.Standard.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Standard.Light</item>
+		<item name="android:colorPrimary">@color/accent_standard</item>
+		<item name="android:colorPrimaryDark">@color/accent_standard_dark</item>
+		<item name="android:colorAccent">@color/accent_standard</item>
+		<item name="android:statusBarColor">@color/accent_standard_dark</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:textColorPrimary">@color/text_standard_light</item>
+		<item name="android:textColorSecondary">@color/text2_standard_light</item>
+		<item name="android:colorBackground">@color/window</item>
+		<item name="android:windowBackground">@color/window</item>
+	</style>
+	<style name="Theme.Standard.Dark" parent="BaseTheme.Dark">
+		<item name="android:alertDialogTheme">@style/Dialog.Standard.Dark</item>
+		<item name="android:dialogTheme">@style/Dialog.Standard.Dark</item>
+		<item name="android:colorPrimary">@color/accent_standard</item>
+		<item name="android:colorPrimaryDark">@color/accent_standard_dark</item>
+		<item name="android:colorAccent">@color/accent_standard_night</item>
+		<item name="android:statusBarColor">@color/accent_standard_dark</item>
+		<item name="android:navigationBarColor">@color/nav_bar</item>
+		<item name="android:textColorPrimary">@color/text_standard_dark</item>
+		<item name="android:textColorSecondary">@color/text2_standard_dark</item>
+		<item name="android:colorBackground">@color/window</item>
+		<item name="android:windowBackground">@color/window</item>
+	</style>
+
+	<style name="NavItem">
+		<item name="android:orientation">vertical</item>
+		<item name="android:gravity">center</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">8dp</item>
+		<item name="android:background">?android:attr/selectableItemBackground</item>
+		<item name="android:clickable">true</item>
+		<item name="android:focusable">true</item>
+	</style>
+	<style name="NavItemIcon">
+		<item name="android:layout_width">24dp</item>
+		<item name="android:layout_height">24dp</item>
+		<item name="android:tint">?android:attr/textColorSecondary</item>
+	</style>
+
+	<style name="NavItemLabel">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_marginTop">2dp</item>
+		<item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+		<item name="android:textColor">?android:attr/textColorSecondary</item>
+		<item name="android:maxLines">1</item>
+		<item name="android:ellipsize">end</item>
+	</style>
+
+	<style name="FormField">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">48dp</item>
+		<item name="android:background">@drawable/bg_input</item>
+		<item name="android:paddingStart">16dp</item>
+		<item name="android:paddingEnd">16dp</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:textSize">16sp</item>
+		<item name="android:textColor">?android:attr/textColorPrimary</item>
+		<item name="android:textColorHint">?android:attr/textColorSecondary</item>
+	</style>
+	<style name="FormError">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_marginTop">8dp</item>
+		<item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+		<item name="android:textColor">@color/error</item>
+		<item name="android:visibility">gone</item>
+	</style>
+	<style name="ActionButton" parent="android:Widget.Material.Button">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">48dp</item>
+		<item name="android:background">@drawable/bg_button</item>
+		<item name="android:foreground">?android:attr/selectableItemBackground</item>
+		<item name="android:textColor">@android:color/white</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
+		<item name="android:textStyle">bold</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:minHeight">0dp</item>
+		<item name="android:paddingStart">24dp</item>
+		<item name="android:paddingEnd">24dp</item>
+		<item name="android:stateListAnimator">@null</item>
+	</style>
+</resources>

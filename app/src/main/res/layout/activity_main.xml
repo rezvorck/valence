@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:fitsSystemWindows="true">
+
+	<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+		<android.widget.Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?android:attr/actionBarSize" android:title="@string/home_title" android:titleTextColor="?android:attr/textColorPrimary" android:titleTextAppearance="@style/TextAppearance.App.Title"/>
+
+		<LinearLayout android:id="@+id/search_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginTop="10dp" android:layout_marginEnd="12dp">
+
+			<EditText android:id="@+id/search" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/bg_search_field" android:drawableStart="@drawable/ic_search" android:drawableTint="?android:attr/textColorSecondary" android:drawablePadding="8dp" android:hint="@string/search_hint" android:imeOptions="actionSearch" android:importantForAutofill="no" android:inputType="textNoSuggestions" android:maxLines="1" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary" android:textSize="16sp"/>
+
+			<android.widget.ImageButton android:id="@+id/search_clear" android:layout_width="40dp" android:layout_height="40dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/composer_cancel" android:src="@drawable/ic_close" android:tint="?android:attr/textColorSecondary" android:visibility="gone"/>
+		</LinearLayout>
+
+		<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+			<FrameLayout android:id="@+id/tab_chats" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window">
+
+				<androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="match_parent">
+
+					<androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="96dp" android:paddingTop="54dp"/>
+				</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+				<ProgressBar android:id="@+id/loading" style="?android:attr/progressBarStyleLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone"/>
+
+				<TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="32dp" android:text="@string/home_empty" android:textColor="?android:attr/textColorSecondary" android:visibility="gone"/>
+
+				<FrameLayout android:id="@+id/fab" android:layout_width="56dp" android:layout_height="56dp" android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="100dp" android:background="@drawable/bg_fab" android:clickable="true" android:contentDescription="@string/fab_new_chat" android:elevation="4dp">
+
+					<ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:contentDescription="@null" android:src="@drawable/ic_pencil" android:tint="@android:color/white"/>
+				</FrameLayout>
+			</FrameLayout>
+
+			<FrameLayout android:id="@+id/tab_contacts" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:visibility="gone">
+
+				<androidx.recyclerview.widget.RecyclerView android:id="@+id/contacts_list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="96dp" android:paddingTop="4dp"/><View android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top" android:importantForAccessibility="no"/>
+
+				<TextView android:id="@+id/contacts_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="32dp" android:text="@string/contacts_empty" android:textColor="?android:attr/textColorSecondary" android:visibility="gone"/>
+			</FrameLayout>
+
+			<FrameLayout android:id="@+id/tab_settings" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:visibility="gone"><ScrollView android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="4dp">
+
+				<LinearLayout android:id="@+id/settings_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="112dp"/>
+			</ScrollView><View android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top" android:importantForAccessibility="no"/></FrameLayout>
+
+			<FrameLayout android:id="@+id/tab_profile" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:visibility="gone"><ScrollView android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="4dp">
+
+				<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="24dp" android:paddingBottom="112dp">
+
+					<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+						<ru.rezvorck.valence.ui.shared.AvatarView android:id="@+id/profile_avatar" android:layout_width="112dp" android:layout_height="112dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/avatar"/>
+
+						<ImageView android:id="@+id/profile_avatar_badge" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="bottom|end" android:background="@drawable/bg_badge_avatar" android:contentDescription="@string/profile_avatar_change" android:padding="4dp" android:src="@drawable/ic_pencil" android:tint="@android:color/white"/>
+					</FrameLayout>
+
+					<TextView android:id="@+id/profile_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:paddingStart="24dp" android:paddingEnd="24dp" android:textAppearance="?android:attr/textAppearanceLarge" android:textColor="?android:attr/textColorPrimary"/>
+
+					<TextView android:id="@+id/profile_id" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary"/>
+
+					<Button android:id="@+id/profile_manage_account" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/profile_manage_account" android:textColor="?android:attr/colorAccent"/>
+					<Button android:id="@+id/profile_sign_out" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/action_sign_out" android:textColor="@color/error"/>
+				</LinearLayout>
+			</ScrollView><View android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top" android:importantForAccessibility="no"/></FrameLayout>
+
+		<HorizontalScrollView android:id="@+id/chips_scroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="false" android:paddingStart="12dp" android:paddingTop="12dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:scrollbars="none" android:layout_gravity="top" android:background="@drawable/bg_fade_top">
+
+			<LinearLayout android:id="@+id/chips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
+		</HorizontalScrollView></FrameLayout>
+
+	</LinearLayout>
+
+		<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="@drawable/bg_fade_bottom" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="10dp">
+
+			<LinearLayout android:clipChildren="false" android:clipToPadding="false" android:id="@+id/nav_pill" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="6dp">
+
+				<LinearLayout android:clipChildren="false" android:clipToPadding="false" android:id="@+id/nav_chats" style="@style/NavItem" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+
+					<FrameLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+						<ImageView android:id="@+id/nav_chats_icon" style="@style/NavItemIcon" android:contentDescription="@null" android:src="@drawable/ic_nav_chats"/>
+
+						<TextView android:id="@+id/nav_chats_badge" android:layout_width="wrap_content" android:layout_height="18dp" android:layout_gravity="top|end" android:layout_marginTop="-2dp" android:layout_marginEnd="-8dp" android:background="@drawable/bg_badge" android:gravity="center" android:includeFontPadding="false" android:minWidth="18dp" android:paddingStart="5dp" android:paddingEnd="5dp" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="@android:color/white" android:textSize="11sp" android:visibility="gone"/>
+					</FrameLayout>
+
+					<TextView style="@style/NavItemLabel" android:text="@string/tab_chats"/>
+				</LinearLayout>
+
+				<LinearLayout android:id="@+id/nav_contacts" style="@style/NavItem" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+
+					<ImageView android:id="@+id/nav_contacts_icon" style="@style/NavItemIcon" android:contentDescription="@null" android:src="@drawable/ic_nav_contacts"/>
+
+					<TextView style="@style/NavItemLabel" android:text="@string/tab_contacts"/>
+				</LinearLayout>
+
+				<LinearLayout android:id="@+id/nav_settings" style="@style/NavItem" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+
+					<ImageView android:id="@+id/nav_settings_icon" style="@style/NavItemIcon" android:contentDescription="@null" android:src="@drawable/ic_nav_settings"/>
+
+					<TextView style="@style/NavItemLabel" android:text="@string/tab_settings"/>
+				</LinearLayout>
+
+				<LinearLayout android:id="@+id/nav_profile" style="@style/NavItem" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+
+					<FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+
+						<ImageView android:id="@+id/nav_profile_icon" style="@style/NavItemIcon" android:contentDescription="@null" android:src="@drawable/ic_profile"/>
+
+						<ru.rezvorck.valence.ui.shared.AvatarView android:id="@+id/nav_profile_avatar" android:layout_width="24dp" android:layout_height="24dp" android:visibility="gone"/>
+					</FrameLayout>
+
+					<TextView style="@style/NavItemLabel" android:text="@string/tab_profile"/>
+				</LinearLayout>
+			</LinearLayout>
+		</LinearLayout>
+
+</FrameLayout>

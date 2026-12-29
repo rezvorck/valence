@@ -1,0 +1,41 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Gradle and build directories
+.gradle/
+build/
+
+# Local configuration and logs
+local.properties
+*.log
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+vcs.xml
+
+# Keystore files
+*.jks
+*.keystore
+
+# IDE metadata for the language servers (Gradle Android Builder)
+.project
+.classpath
+kls-classpath.sh
+
+# The repository is the app and its site
+/tools/
+ai-context.txt
+
+# The app's Firebase values (Google push), written from google-services.json
+app/valence.properties
+google-services.json

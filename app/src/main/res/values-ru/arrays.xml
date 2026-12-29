@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string-array name="media_autoload_names">
+		<item>Всегда</item>
+		<item>Только по Wi-Fi</item>
+		<item>Никогда</item>
+	</string-array>
+</resources>

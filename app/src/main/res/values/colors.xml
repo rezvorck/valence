@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<color name="bg_light">#FFF6F9FC</color>
+	<color name="bg_dark">#FF0B1220</color>
+	<color name="error">#FFB3261E</color>
+
+	<color name="verified">#FF0F9D58</color>
+	<color name="verified_tile">#1F0F9D58</color>
+	<color name="error_tile">#1FB3261E</color>
+
+	<color name="bar">#FFFFFFFF</color>
+	<color name="bar_glass">#E6FFFFFF</color>
+	<color name="window">#FFFFFFFF</color>
+
+	<color name="nav_bar">#FF000000</color>
+	<color name="input">#FFFFFFFF</color>
+	<color name="chat_bg">#FFE7EBF0</color>
+	<color name="pill">#FFE3EBF2</color>
+
+	<color name="mention_pill">#FFE3EBF2</color>
+	<color name="mention_text">#FF000000</color>
+	<color name="bubble_in">#FFFFFFFF</color>
+
+	<color name="bubble_mention">#FFFFFFFF</color>
+
+	<color name="poll_card">#FFFFFFFF</color>
+	<color name="poll_option">#FFE3EBF2</color>
+
+	<color name="chat_chip">#FFFFFFFF</color>
+
+	<color name="accent_standard">#FF326C8E</color>
+
+	<color name="accent_standard_night">#FF326C8E</color>
+	<color name="accent_standard_dark">#FF2A5C79</color>
+
+	<color name="text_standard_light">#FF173140</color>
+	<color name="text2_standard_light">#FF4B7795</color>
+	<color name="text_standard_dark">#FFE0EBF2</color>
+	<color name="text2_standard_dark">#FF719AB6</color>
+
+	<color name="button_disabled">#FFBDBDBD</color>
+</resources>

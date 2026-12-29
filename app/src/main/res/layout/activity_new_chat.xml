@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:fitsSystemWindows="true" android:orientation="vertical">
+
+	<include layout="@layout/header"/>
+
+	<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
+			<EditText android:id="@+id/search" android:layout_gravity="center_vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:layout_marginStart="16dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_input" android:hint="@string/new_chat_hint" android:imeOptions="actionSearch" android:inputType="text" android:maxLines="1" android:paddingStart="14dp" android:paddingTop="0dp" android:paddingEnd="14dp" android:paddingBottom="0dp" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary"/>
+		<android.widget.ImageButton android:id="@+id/pick_contacts" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_icon_ripple" android:contentDescription="@string/new_group_from_contacts" android:src="@drawable/ic_nav_contacts" android:tint="?android:attr/textColorSecondary"/>
+	</LinearLayout>
+
+	<TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24dp" android:paddingTop="8dp" android:paddingEnd="24dp" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary" android:visibility="gone"/>
+
+	<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><ScrollView android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="4dp">
+
+		<LinearLayout android:id="@+id/results" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="8dp" android:paddingBottom="16dp"/>
+	</ScrollView><View android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top" android:importantForAccessibility="no"/></FrameLayout>
+</LinearLayout>

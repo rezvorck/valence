@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="@color/window"
+	android:fitsSystemWindows="true"
+	android:orientation="vertical">
+
+	<android.widget.Toolbar
+		android:id="@+id/toolbar"
+		android:layout_width="match_parent"
+		android:layout_height="?android:attr/actionBarSize"
+		android:layout_marginStart="6dp"
+		android:layout_marginTop="6dp"
+		android:layout_marginEnd="6dp"
+		android:background="@drawable/bg_capsule"
+		android:elevation="4dp"
+		android:title="@string/recovery_title"
+		android:titleTextColor="?android:attr/textColorPrimary" />
+
+	<ScrollView
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1"
+		android:clipToPadding="false"
+		android:fillViewport="true">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:gravity="center_horizontal"
+			android:orientation="vertical"
+			android:paddingStart="24dp"
+			android:paddingTop="24dp"
+			android:paddingEnd="24dp"
+			android:paddingBottom="32dp">
+
+			<ImageView
+				android:layout_width="72dp"
+				android:layout_height="72dp"
+				android:contentDescription="@null"
+				android:src="@drawable/ic_key"
+				android:tint="?android:attr/colorAccent" />
+
+			<LinearLayout
+				android:id="@+id/unlock_form"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:gravity="center_horizontal"
+				android:orientation="vertical">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="16dp"
+					android:text="@string/recovery_heading"
+					android:textAppearance="?android:attr/textAppearanceLarge"
+					android:textColor="?android:attr/textColorPrimary"
+					android:textStyle="bold" />
+
+				<TextView
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp"
+					android:lineSpacingMultiplier="1.15"
+					android:text="@string/recovery_help"
+					android:textAppearance="?android:attr/textAppearanceSmall"
+					android:textColor="?android:attr/textColorSecondary" />
+
+				<EditText
+					android:id="@+id/input_key"
+					style="@style/FormField"
+					android:layout_marginTop="24dp"
+					android:fontFamily="monospace"
+					android:hint="@string/recovery_key_hint"
+					android:imeOptions="actionDone"
+					android:importantForAutofill="no"
+					android:inputType="textVisiblePassword|textNoSuggestions" />
+
+				<TextView
+					android:id="@+id/error_key"
+					style="@style/FormError" />
+
+				<Button
+					android:id="@+id/button_unlock"
+					style="@style/ActionButton"
+					android:layout_marginTop="16dp"
+					android:text="@string/recovery_unlock" />
+
+				<ProgressBar
+					android:id="@+id/progress"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="16dp"
+					android:visibility="gone" />
+
+				<Button
+					android:id="@+id/button_use_passphrase"
+					style="?android:attr/borderlessButtonStyle"
+					android:layout_width="match_parent"
+					android:layout_height="40dp"
+					android:layout_marginTop="8dp"
+					android:text="@string/recovery_use_passphrase"
+					android:textAllCaps="false"
+					android:textColor="?android:attr/colorAccent" />
+
+				<Button
+					android:id="@+id/button_set_key"
+					style="?android:attr/borderlessButtonStyle"
+					android:layout_width="match_parent"
+					android:layout_height="40dp"
+					android:layout_marginTop="8dp"
+					android:text="@string/recovery_set_key"
+					android:textAllCaps="false"
+					android:textColor="?android:attr/colorAccent"
+					android:visibility="gone" />
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/key_view"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:gravity="center_horizontal"
+				android:orientation="vertical"
+				android:visibility="gone">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="16dp"
+					android:text="@string/recovery_key_yours"
+					android:textAppearance="?android:attr/textAppearanceLarge"
+					android:textColor="?android:attr/textColorPrimary"
+					android:textStyle="bold" />
+
+				<TextView
+					android:id="@+id/key_text"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="16dp"
+					android:background="@drawable/bg_input"
+					android:fontFamily="monospace"
+					android:gravity="center"
+					android:padding="16dp"
+					android:lineSpacingMultiplier="1.2"
+					android:textAppearance="?android:attr/textAppearanceMedium"
+					android:textColor="?android:attr/textColorPrimary"
+					android:textIsSelectable="true" />
+
+				<TextView
+					android:id="@+id/key_status"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="12dp"
+					android:lineSpacingMultiplier="1.15"
+					android:textAppearance="?android:attr/textAppearanceSmall"
+					android:textColor="?android:attr/textColorSecondary" />
+
+				<TextView
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp"
+					android:lineSpacingMultiplier="1.15"
+					android:text="@string/recovery_key_write_hint"
+					android:textAppearance="?android:attr/textAppearanceSmall"
+					android:textColor="?android:attr/textColorSecondary" />
+
+				<Button
+					android:id="@+id/button_copy_key"
+					style="?android:attr/borderlessButtonStyle"
+					android:layout_width="match_parent"
+					android:layout_height="40dp"
+					android:layout_marginTop="12dp"
+					android:text="@string/recovery_key_copy"
+					android:textAllCaps="false"
+					android:textColor="?android:attr/colorAccent" />
+
+				<Button
+					android:id="@+id/button_rotate"
+					style="@style/ActionButton"
+					android:layout_marginTop="12dp"
+					android:text="@string/recovery_rotate" />
+
+				<ProgressBar
+					android:id="@+id/progress_key"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="16dp"
+					android:visibility="gone" />
+
+				<TextView
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="12dp"
+					android:lineSpacingMultiplier="1.15"
+					android:text="@string/recovery_rotate_help"
+					android:textAppearance="?android:attr/textAppearanceSmall"
+					android:textColor="?android:attr/textColorSecondary" />
+			</LinearLayout>
+		</LinearLayout>
+	</ScrollView>
+</LinearLayout>

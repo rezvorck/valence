@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:fitsSystemWindows="true" android:orientation="vertical">
+
+	<include layout="@layout/header"/>
+
+	<include layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+	<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><ScrollView android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="4dp">
+
+		<TextView android:id="@+id/log_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:paddingStart="12dp" android:paddingTop="6dp" android:paddingEnd="12dp" android:paddingBottom="8dp" android:textIsSelectable="true" android:textSize="12sp" android:textColor="?android:attr/textColorPrimary"/>
+	</ScrollView><View android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top" android:importantForAccessibility="no"/></FrameLayout>
+
+	<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="8dp">
+
+		<ImageButton android:id="@+id/button_share" android:layout_width="56dp" android:layout_height="48dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/log_share" android:padding="12dp" android:src="@drawable/ic_share" android:tint="?android:attr/textColorPrimary"/>
+
+		<ImageButton android:id="@+id/button_copy" android:layout_width="56dp" android:layout_height="48dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/log_copy" android:padding="12dp" android:src="@drawable/ic_copy" android:tint="?android:attr/textColorPrimary"/>
+
+		<ImageButton android:id="@+id/button_clear" android:layout_width="56dp" android:layout_height="48dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/log_clear" android:padding="12dp" android:src="@drawable/ic_delete" android:tint="?android:attr/textColorPrimary"/>
+	</LinearLayout>
+</LinearLayout>

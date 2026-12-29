@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="@color/window"
+	android:clipToPadding="false"
+	android:fillViewport="true"
+	android:fitsSystemWindows="true">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center_horizontal"
+		android:orientation="vertical"
+		android:paddingStart="24dp"
+		android:paddingTop="48dp"
+		android:paddingEnd="24dp"
+		android:paddingBottom="32dp">
+
+		<ImageView
+			android:layout_width="96dp"
+			android:layout_height="96dp"
+			android:contentDescription="@null"
+			android:padding="22dp"
+			android:src="@drawable/ic_lock"
+			android:tint="?android:attr/colorAccent" />
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="24dp"
+			android:text="@string/identity_heading"
+			android:textAppearance="?android:attr/textAppearanceLarge"
+			android:textColor="?android:attr/textColorPrimary"
+			android:textStyle="bold" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="40dp"
+			android:orientation="vertical">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:gravity="center_vertical"
+				android:orientation="horizontal">
+
+				<ru.rezvorck.valence.ui.shared.AvatarView
+					android:id="@+id/identity_avatar"
+					android:layout_width="36dp"
+					android:layout_height="36dp"
+					android:contentDescription="@null" />
+
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginStart="12dp"
+					android:layout_weight="1"
+					android:orientation="vertical">
+
+					<TextView
+						android:id="@+id/identity_name"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:ellipsize="end"
+						android:maxLines="1"
+						android:textAppearance="?android:attr/textAppearanceMedium"
+						android:textColor="?android:attr/textColorPrimary"
+						android:textStyle="bold" />
+
+					<TextView
+						android:id="@+id/identity_id"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="2dp"
+						android:ellipsize="end"
+						android:maxLines="1"
+						android:textAppearance="?android:attr/textAppearanceSmall"
+						android:textColor="?android:attr/textColorSecondary" />
+				</LinearLayout>
+			</LinearLayout>
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="20dp"
+				android:text="@string/identity_help"
+				android:textAppearance="?android:attr/textAppearanceSmall"
+				android:textColor="?android:attr/textColorSecondary" />
+
+			<Button
+				android:id="@+id/button_device"
+				style="@style/ActionButton"
+				android:layout_marginTop="16dp"
+				android:text="@string/identity_use_device" />
+
+			<Button
+				android:id="@+id/button_key"
+				style="@style/ActionButton"
+				android:layout_marginTop="12dp"
+				android:text="@string/identity_use_key" />
+
+			<Button
+				android:id="@+id/button_import"
+				style="@style/ActionButton"
+				android:layout_marginTop="12dp"
+				android:text="@string/identity_import_keys" />
+
+			<Button
+				android:id="@+id/button_skip"
+				style="?android:attr/borderlessButtonStyle"
+				android:layout_width="match_parent"
+				android:layout_height="40dp"
+				android:text="@string/identity_skip"
+				android:textAllCaps="false"
+				android:textColor="?android:attr/colorAccent" />
+		</LinearLayout>
+	</LinearLayout>
+</ScrollView>

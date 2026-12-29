@@ -1,0 +1,11 @@
+{
+  "packs": [
+    {
+      "slug": "valence",
+      "name": "Valence",
+      "author": "rezvorck",
+      "icon": "packs/valence.webp",
+      "zip": "packs/valence.zip"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+plugins {
+	id 'com.android.application'
+}
+
+android {
+	namespace 'ru.rezvorck.valence'
+	compileSdk 37
+
+	def firebase = new Properties()
+	if (file('valence.properties').exists()) {
+		file('valence.properties').withInputStream { firebase.load(it) }
+	}
+
+	defaultConfig {
+		manifestPlaceholders = [appLabel: "@string/app_name",
+			firebaseAppId: firebase.getProperty('appId', ''), firebaseApiKey: firebase.getProperty('apiKey', ''), firebaseProjectId: firebase.getProperty('projectId', ''), firebaseSenderId: firebase.getProperty('senderId', '')]
+		minSdk 26
+		targetSdk 37
+		versionCode 4
+		versionName "1.0.0"
+	}
+
+	buildTypes {
+		release {
+			optimization {
+				enable = true
+			}
+		}
+	}
+
+	androidResources {
+		localeFilters.addAll(["en", "ru"])
+	}
+
+	compileOptions {
+		sourceCompatibility JavaVersion.VERSION_17
+		targetCompatibility JavaVersion.VERSION_17
+	}
+}
+
+dependencies {
+	implementation 'androidx.core:core:1.19.1'
+	implementation 'androidx.recyclerview:recyclerview:1.4.0'
+	implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.0.0'
+	implementation 'androidx.room:room-runtime:2.8.5'
+	annotationProcessor 'androidx.room:room-compiler:2.8.5'
+
+	implementation 'com.google.firebase:firebase-messaging:26.0.3'
+	implementation 'com.google.android.gms:play-services-basement:18.4.0'
+	implementation 'com.google.android.gms:play-services-tasks:18.2.0'
+}

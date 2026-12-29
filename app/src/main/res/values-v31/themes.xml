@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<style name="BaseTheme.Light" parent="android:Theme.Material.Light.NoActionBar">
+		<item name="android:colorPrimary">@android:color/system_accent1_600</item>
+		<item name="android:colorPrimaryDark">@android:color/system_accent1_800</item>
+		<item name="android:colorAccent">@android:color/system_accent1_600</item>
+		<item name="android:textColorPrimary">@android:color/system_neutral1_900</item>
+		<item name="android:textColorSecondary">@android:color/system_neutral1_700</item>
+		<item name="android:colorBackground">@android:color/system_neutral1_10</item>
+		<item name="android:windowBackground">@android:color/system_neutral1_10</item>
+		<item name="android:statusBarColor">@android:color/system_accent1_800</item>
+		<item name="android:navigationBarColor">@android:color/system_neutral1_10</item>
+		<item name="android:windowLightNavigationBar">true</item>
+		<item name="android:windowAnimationStyle">@style/Animation.App</item>
+		<item name="android:alertDialogTheme">@style/Dialog.Monet.Light</item>
+		<item name="android:dialogTheme">@style/Dialog.Monet.Light</item>
+		<item name="android:borderlessButtonStyle">@style/Borderless</item>
+		<item name="android:textAppearanceSmall">@style/TextAppearance.App.Small</item>
+		<item name="android:textAppearanceMedium">@style/TextAppearance.App.Medium</item>
+		<item name="android:textAppearanceLarge">@style/TextAppearance.App.Large</item>
+	</style>
+
+	<style name="Dialog.Monet.Light" parent="Dialog.Light">
+		<item name="android:colorAccent">@android:color/system_accent1_600</item>
+		<item name="android:colorPrimary">@android:color/system_accent1_600</item>
+		<item name="android:colorControlActivated">@android:color/system_accent1_600</item>
+	</style>
+</resources>

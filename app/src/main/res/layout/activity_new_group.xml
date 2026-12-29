@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:fitsSystemWindows="true" android:orientation="vertical">
+
+	<include layout="@layout/header"/>
+
+	<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><ScrollView android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="4dp">
+
+		<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="16dp">
+
+		<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+
+		<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginTop="12dp">
+
+			<ru.rezvorck.valence.ui.shared.AvatarView android:id="@+id/avatar" android:layout_width="64dp" android:layout_height="64dp" android:contentDescription="@string/room_avatar_change"/>
+
+			<ImageView android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="bottom|end" android:background="@drawable/bg_badge_avatar" android:padding="3dp" android:src="@drawable/ic_camera" android:tint="@android:color/white"/>
+		</FrameLayout>
+
+		<EditText android:id="@+id/name" android:layout_width="0dp" android:layout_height="40dp" android:layout_gravity="center_vertical" android:layout_marginStart="12dp" android:layout_marginEnd="16dp" android:layout_weight="1" android:background="@drawable/bg_input" android:hint="@string/new_group_name_hint" android:inputType="textCapSentences" android:maxLines="1" android:paddingStart="14dp" android:paddingTop="0dp" android:paddingEnd="14dp" android:paddingBottom="0dp" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary"/>
+		</LinearLayout>
+
+		<EditText android:id="@+id/topic" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginTop="8dp" android:layout_marginEnd="16dp" android:background="@drawable/bg_input" android:hint="@string/new_group_topic_hint" android:inputType="textMultiLine|textCapSentences" android:maxLines="3" android:gravity="top" android:paddingStart="14dp" android:paddingTop="10dp" android:paddingEnd="14dp" android:paddingBottom="10dp" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary"/>
+
+		<EditText android:id="@+id/address" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginStart="16dp" android:layout_marginTop="4dp" android:layout_marginEnd="16dp" android:background="@drawable/bg_input" android:hint="@string/group_address_hint" android:imeOptions="actionDone" android:inputType="textUri" android:maxLines="1" android:paddingStart="14dp" android:paddingTop="0dp" android:paddingEnd="14dp" android:paddingBottom="0dp" android:textSize="16sp" android:visibility="gone"/>
+
+		<include android:id="@+id/encryption_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+		<include android:id="@+id/public_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+		<include android:id="@+id/direct_switch" layout="@layout/item_setting_switch" android:layout_height="wrap_content" android:layout_width="match_parent"/>
+
+		<include android:id="@+id/access_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
+
+		<include android:id="@+id/listed_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
+
+		<include android:id="@+id/forum_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
+
+		<include android:id="@+id/channel_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
+
+		<include android:id="@+id/history_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
+
+		<include android:id="@+id/guest_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
+
+		<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+					<EditText android:id="@+id/search" android:layout_gravity="center_vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:layout_marginStart="16dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_input" android:hint="@string/new_group_members_hint" android:imeOptions="actionSearch" android:inputType="text" android:maxLines="1" android:paddingStart="14dp" android:paddingTop="0dp" android:paddingEnd="14dp" android:paddingBottom="0dp" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary"/>
+			<android.widget.ImageButton android:id="@+id/pick_contacts" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_icon_ripple" android:contentDescription="@string/new_group_from_contacts" android:src="@drawable/ic_nav_contacts" android:tint="?android:attr/textColorSecondary"/>
+		</LinearLayout>
+
+				<TextView android:id="@+id/picked_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24dp" android:paddingEnd="24dp" android:text="@string/new_group_picked" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary" android:visibility="gone"/>
+
+				<LinearLayout android:id="@+id/picked" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:animateLayoutChanges="true"/>
+
+				<LinearLayout android:id="@+id/results" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+		</LinearLayout>
+	</ScrollView><View android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top" android:importantForAccessibility="no"/></FrameLayout>
+
+	<Button android:id="@+id/button_create" style="@style/ActionButton" android:layout_marginStart="24dp" android:layout_marginTop="8dp" android:layout_marginEnd="24dp" android:layout_marginBottom="16dp" android:text="@string/new_group_create"/>
+</LinearLayout>

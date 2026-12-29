@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/room_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/chat_bg" android:fitsSystemWindows="true">
+
+	<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent">
+
+		<androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingTop="80dp" android:paddingBottom="16dp"/>
+
+		<ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone"/>
+
+		<LinearLayout android:id="@+id/jump_block" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_marginEnd="12dp" android:layout_marginBottom="12dp" android:elevation="4dp" android:orientation="vertical">
+
+			<android.widget.ImageButton android:id="@+id/search_up" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_fab" android:contentDescription="@string/search_prev" android:src="@drawable/ic_arrow_up" android:tint="@android:color/white" android:visibility="gone"/>
+
+			<android.widget.ImageButton android:id="@+id/search_down" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginTop="6dp" android:background="@drawable/bg_fab" android:contentDescription="@string/search_next" android:src="@drawable/ic_arrow_down" android:tint="@android:color/white" android:visibility="gone"/>
+
+			<android.widget.ImageButton android:id="@+id/jump" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginTop="6dp" android:background="@drawable/bg_fab" android:contentDescription="@string/jump_to_end" android:src="@drawable/ic_jump_end" android:tint="@android:color/white" android:visibility="gone"/>
+		</LinearLayout>
+	</FrameLayout>
+
+	<LinearLayout android:id="@+id/composer_block" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="@drawable/bg_fade_bottom_chat" android:orientation="vertical">
+		<TextView android:id="@+id/recovery_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_marginBottom="4dp" android:background="@drawable/bg_capsule" android:drawableStart="@drawable/ic_key" android:drawablePadding="8dp" android:drawableTint="?android:attr/textColorSecondary" android:elevation="2dp" android:foreground="?android:attr/selectableItemBackground" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingTop="10dp" android:paddingEnd="16dp" android:paddingBottom="10dp" android:text="@string/recovery_banner" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorPrimary" android:visibility="gone"/>
+
+		<LinearLayout android:id="@+id/emoji_panel" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_panel" android:orientation="vertical" android:visibility="gone">
+
+			<HorizontalScrollView android:id="@+id/emoji_categories" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="8dp" android:paddingEnd="8dp" android:scrollbars="none"/>
+
+			<EditText android:id="@+id/emoji_search" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="4dp" android:background="@drawable/bg_input" android:hint="@string/emoji_search_hint" android:imeOptions="actionSearch" android:inputType="text" android:maxLines="1" android:paddingStart="14dp" android:paddingTop="8dp" android:paddingEnd="14dp" android:paddingBottom="8dp" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary"/>
+
+			<ScrollView android:id="@+id/emoji_scroll" android:layout_width="match_parent" android:layout_height="264dp" android:scrollbars="none">
+
+				<GridLayout android:id="@+id/emoji_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:alignmentMode="alignMargins" android:columnCount="8" android:padding="4dp" android:useDefaultMargins="false"/>
+			</ScrollView>
+
+			<LinearLayout android:id="@+id/emoji_tabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="6dp"/>
+		</LinearLayout>
+
+		<ScrollView android:id="@+id/mention_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@android:color/transparent" android:scrollbars="none" android:visibility="gone">
+
+			<LinearLayout android:id="@+id/mention_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+		</ScrollView>
+
+		<LinearLayout android:id="@+id/compose_hint_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="4dp" android:background="@drawable/bg_capsule_glass" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingTop="4dp" android:paddingEnd="4dp" android:paddingBottom="4dp" android:visibility="gone">
+
+			<TextView android:id="@+id/compose_hint" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary"/>
+
+			<Button android:id="@+id/cancel_compose" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/composer_cancel"/>
+		</LinearLayout>
+
+		<LinearLayout android:id="@+id/invite_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="4dp" android:background="@drawable/bg_capsule_glass" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="4dp" android:visibility="gone">
+
+			<TextView android:id="@+id/invite_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorPrimary"/>
+
+			<Button android:id="@+id/invite_decline" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/room_decline"/>
+
+			<Button android:id="@+id/invite_accept" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/invite_accept" android:textColor="?android:attr/colorAccent"/>
+		</LinearLayout>
+
+		<LinearLayout android:id="@+id/attachment_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="4dp" android:background="@drawable/bg_capsule_glass" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="4dp" android:paddingEnd="4dp" android:paddingBottom="4dp" android:visibility="gone">
+
+			<ImageView android:id="@+id/attachment_icon" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginEnd="12dp" android:contentDescription="@null" android:tint="?android:attr/textColorSecondary"/>
+
+			<TextView android:id="@+id/attachment_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="middle" android:maxLines="1" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary"/>
+
+			<ImageButton android:id="@+id/attachment_cancel" style="?android:attr/borderlessButtonStyle" android:layout_width="40dp" android:layout_height="40dp" android:contentDescription="@string/attachment_remove" android:src="@drawable/ic_close" android:tint="?android:attr/textColorSecondary"/>
+		</LinearLayout>
+
+		<TextView android:id="@+id/readonly_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_capsule_glass" android:drawableStart="@drawable/ic_muted" android:drawablePadding="8dp" android:drawableTint="?android:attr/textColorSecondary" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingTop="10dp" android:paddingEnd="16dp" android:paddingBottom="10dp" android:text="@string/composer_read_only" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorPrimary" android:visibility="gone"/>
+
+		<LinearLayout android:id="@+id/composer_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_capsule_glass" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="4dp" android:paddingTop="4dp" android:paddingEnd="4dp" android:paddingBottom="4dp">
+
+			<android.widget.ImageButton android:id="@+id/button_emoji" android:layout_width="48dp" android:layout_height="48dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/emoji_button" android:src="@drawable/ic_emoji" android:tint="?android:attr/textColorSecondary"/>
+
+			<ru.rezvorck.valence.ui.room.ComposerEditText android:id="@+id/input" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_input" android:hint="@string/composer_hint" android:imeOptions="flagNoExtractUi" android:inputType="textMultiLine|textCapSentences" android:maxLines="5" android:paddingStart="14dp" android:paddingTop="10dp" android:paddingEnd="14dp" android:paddingBottom="10dp" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary"/>
+
+			<TextView android:id="@+id/voice_timer" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:background="@drawable/bg_input" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingTop="10dp" android:paddingEnd="14dp" android:paddingBottom="10dp" android:textAppearance="?android:attr/textAppearanceMedium" android:textColor="?android:attr/textColorSecondary" android:visibility="gone"/>
+
+			<android.widget.ImageButton android:id="@+id/button_attach" android:layout_width="48dp" android:layout_height="48dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/attach_button" android:src="@drawable/ic_attach" android:tint="?android:attr/textColorSecondary"/>
+
+			<FrameLayout android:layout_width="48dp" android:layout_height="48dp">
+
+				<android.widget.ImageButton android:id="@+id/button_mic" android:layout_width="48dp" android:layout_height="48dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/mic_button" android:src="@drawable/ic_mic" android:tint="?android:attr/colorAccent"/>
+
+				<android.widget.ImageButton android:id="@+id/button_send" android:layout_width="48dp" android:layout_height="48dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/send_button" android:src="@drawable/ic_send" android:tint="?android:attr/colorAccent" android:visibility="gone"/>
+			</FrameLayout>
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<LinearLayout android:id="@+id/header_block" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="top" android:paddingTop="70dp" android:orientation="vertical">
+		<ProgressBar android:id="@+id/history_progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone"/>
+		<LinearLayout android:id="@+id/forum_rooms_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_capsule_glass" android:foreground="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="10dp" android:paddingEnd="16dp" android:paddingBottom="10dp" android:visibility="gone">
+
+			<ImageView android:layout_width="22dp" android:layout_height="22dp" android:contentDescription="@null" android:src="@drawable/ic_forum" android:tint="?android:attr/colorAccent"/>
+
+			<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="@string/space_rooms_row" android:textAppearance="?android:attr/textAppearanceMedium" android:textColor="?android:attr/textColorPrimary"/>
+
+			<TextView android:id="@+id/forum_rooms_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary"/>
+		</LinearLayout>
+
+		<LinearLayout android:id="@+id/pinned_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_capsule_glass" android:foreground="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="8dp" android:paddingEnd="16dp" android:paddingBottom="8dp" android:visibility="gone">
+
+			<ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@null" android:src="@drawable/ic_pin" android:tint="?android:attr/colorAccent"/>
+
+			<TextView android:id="@+id/pinned_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorPrimary"/>
+
+			<TextView android:id="@+id/pinned_counter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary" android:visibility="gone"/>
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<View android:id="@+id/header_band" android:layout_width="match_parent" android:layout_height="76dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top_chat" android:importantForAccessibility="no"/>
+
+		<FrameLayout android:layout_width="match_parent" android:layout_height="62dp" android:layout_gravity="top" android:layout_marginStart="6dp" android:layout_marginTop="4dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_capsule" android:elevation="4dp"><android.widget.Toolbar android:id="@+id/toolbar" android:titleTextColor="?android:attr/textColorPrimary" android:layout_width="match_parent" android:layout_height="?android:attr/actionBarSize" android:layout_gravity="center_vertical">
+
+			<LinearLayout android:id="@+id/room_header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:gravity="center_vertical" android:orientation="horizontal">
+
+				<ru.rezvorck.valence.ui.shared.AvatarView android:id="@+id/room_avatar" android:layout_width="34dp" android:layout_height="34dp" android:contentDescription="@string/avatar"/>
+
+				<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:orientation="vertical">
+
+					<TextView android:id="@+id/room_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:maxWidth="200dp" android:textAppearance="?android:attr/textAppearanceMedium" android:textColor="?android:attr/textColorPrimary"/>
+
+					<TextView android:id="@+id/room_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:maxWidth="200dp" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/textColorSecondary"/>
+				</LinearLayout>
+			</LinearLayout>
+
+			<EditText android:id="@+id/search_field" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginEnd="12dp" android:background="@drawable/bg_search_field" android:drawableStart="@drawable/ic_search" android:drawableTint="?android:attr/textColorSecondary" android:drawablePadding="8dp" android:hint="@string/room_action_search" android:imeOptions="actionSearch" android:importantForAutofill="no" android:inputType="textNoSuggestions" android:maxLines="1" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary" android:textSize="16sp" android:visibility="gone"/>
+		</android.widget.Toolbar></FrameLayout>
+</FrameLayout>

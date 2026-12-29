@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/window" android:fitsSystemWindows="true" android:orientation="vertical">
+
+	<include layout="@layout/header"/>
+
+	<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><ScrollView android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="4dp">
+
+		<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="24dp">
+
+			<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="16dp">
+
+				<ru.rezvorck.valence.ui.shared.AvatarView android:id="@+id/avatar" android:layout_width="96dp" android:layout_height="96dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/room_avatar_change"/>
+
+				<ImageView android:id="@+id/avatar_badge" android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="bottom|end" android:background="@drawable/bg_badge_avatar" android:contentDescription="@string/room_avatar_change" android:padding="3dp" android:src="@drawable/ic_pencil" android:tint="@android:color/white"/>
+			</FrameLayout>
+
+			<include android:id="@+id/name_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/topic_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/address_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/access_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/directory_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/share_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/pinned_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24dp" android:paddingTop="20dp" android:paddingEnd="24dp" android:paddingBottom="6dp" android:text="@string/room_section_list" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/colorAccent"/>
+
+			<include android:id="@+id/notifications_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/favourite_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/direct_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24dp" android:paddingTop="20dp" android:paddingEnd="24dp" android:paddingBottom="6dp" android:text="@string/settings_section_security" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/colorAccent"/>
+
+			<include android:id="@+id/encryption_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/history_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/guest_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/channel_switch" layout="@layout/item_setting_switch" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/members_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/rights_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/space_rooms_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/in_forums_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24dp" android:paddingTop="20dp" android:paddingEnd="24dp" android:paddingBottom="6dp" android:text="@string/room_section_about_room" android:textAppearance="?android:attr/textAppearanceSmall" android:textColor="?android:attr/colorAccent"/>
+
+			<include android:id="@+id/type_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/id_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/version_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/creator_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/created_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/algorithm_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/aliases_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/predecessor_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/replaced_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/acl_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/retention_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+			<include android:id="@+id/leave_row" layout="@layout/item_setting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"/>
+		</LinearLayout>
+	</ScrollView><View android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top" android:background="@drawable/bg_fade_top" android:importantForAccessibility="no"/></FrameLayout>
+</LinearLayout>

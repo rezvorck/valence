@@ -1,0 +1,244 @@
+
+plugins {
+	id 'base'
+}
+
+def moduleVersion = "1.7"
+def moduleAbis = ['arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86']
+
+def sdkDir = new File(System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT') ?: {
+	def local = rootProject.file('local.properties')
+	if (local.exists()) {
+		def properties = new Properties()
+		local.withInputStream { properties.load(it) }
+		if (properties.getProperty('sdk.dir')) {
+			return properties.getProperty('sdk.dir')
+		}
+	}
+	throw new GradleException('ANDROID_HOME or ANDROID_SDK_ROOT must point at the Android SDK (or local.properties carries sdk.dir)')
+}())
+def modulePlatform = '37'
+def moduleBuildTools = '37.0.0'
+def moduleMinSdk = 26
+
+configurations {
+	mlkit
+}
+
+dependencies {
+	mlkit 'com.google.mlkit:translate:17.0.3'
+	mlkit 'com.google.android.gms:play-services-mlkit-language-id:17.0.0'
+}
+
+abstract class TranslatorModuleTask extends DefaultTask {
+	@Inject protected abstract ExecOperations getExec()
+	@Internal def version
+	@Internal def abis
+	@Internal def sdk
+	@Internal def platform
+	@Internal def tools
+	@Internal def minSdk
+	@Internal def out
+	@Internal def appDir
+	@Internal def moduleDir
+	@Internal def artifacts
+	@Internal def site
+
+	static final long FIXED_TIME = 946684800000L
+
+	static final List KEPT = ['play-services-base', 'play-services-basement', 'play-services-tasks', 'annotation', 'firebase-components',
+		'transport-api', 'transport-backend-cct', 'transport-runtime', 'startup-runtime', 'versionedparcelable']
+
+	static void take(File zip, String entry, File target) {
+		target.getParentFile().mkdirs()
+		new java.util.zip.ZipFile(zip).withCloseable { archive ->
+			def found = archive.getEntry(entry)
+			if (found == null) {
+				return
+			}
+			archive.getInputStream(found).withStream { input ->
+				target.withOutputStream { sink ->
+					byte[] buffer = new byte[65536]
+					int n
+					while ((n = input.read(buffer)) > 0) {
+						sink.write(buffer, 0, n)
+					}
+				}
+			}
+		}
+	}
+
+	static List embeddedJars(File aar) {
+		def names = []
+		new java.util.zip.ZipFile(aar).withCloseable { archive ->
+			archive.entries().each { entry -> if (!entry.isDirectory() && entry.name.startsWith('libs/') && entry.name.endsWith('.jar')) names << entry.name }
+		}
+		return names
+	}
+
+	static String sha256(File file) {
+		def digest = java.security.MessageDigest.getInstance('SHA-256')
+		file.withInputStream { input ->
+			byte[] buffer = new byte[65536]
+			int n
+			while ((n = input.read(buffer)) > 0) {
+				digest.update(buffer, 0, n)
+			}
+		}
+		return digest.digest().encodeHex().toString()
+	}
+
+	static File zip(File target, List entries) {
+		target.withOutputStream { stream ->
+			def zos = new java.util.zip.ZipOutputStream(stream)
+			zos.setLevel(java.util.zip.Deflater.BEST_COMPRESSION)
+			entries.each { pair ->
+				def entry = new java.util.zip.ZipEntry(pair[0])
+				entry.setTime(FIXED_TIME)
+				zos.putNextEntry(entry)
+				pair[1].withInputStream { input ->
+					byte[] buffer = new byte[65536]
+					int n
+					while ((n = input.read(buffer)) > 0) {
+						zos.write(buffer, 0, n)
+					}
+				}
+				zos.closeEntry()
+			}
+			zos.close()
+		}
+		return target
+	}
+
+	@TaskAction
+	void run() {
+		def work = new File(out, 'work')
+		work.deleteDir()
+		def modules = site
+		modules.mkdirs()
+
+		modules.eachFile { file -> if (file.name.startsWith('translator_') && file.name.endsWith('.zip')) file.delete() }
+		def compileLibs = new File(work, 'compile')
+		compileLibs.mkdirs()
+		def libs = new File(work, 'libs')
+		libs.mkdirs()
+		def jni = new File(work, 'jni')
+
+		artifacts.get().each { artifact ->
+			def id = (org.gradle.api.artifacts.component.ModuleComponentIdentifier) artifact.id.componentIdentifier
+			boolean dexed = !KEPT.contains(id.module)
+			if (artifact.file.name.endsWith('.aar')) {
+				def jar = new File(compileLibs, "${id.module}-${id.version}.jar")
+				take(artifact.file, 'classes.jar', jar)
+				if (dexed) {
+					new File(libs, jar.name).bytes = jar.bytes
+					embeddedJars(artifact.file).each { entry ->
+						def embedded = new File(libs, "${id.module}-${id.version}-${entry.substring('libs/'.length())}")
+						take(artifact.file, entry, embedded)
+					}
+				}
+				if (id.module == 'translate') {
+					abis.each { abi ->
+						take(artifact.file, "jni/${abi}/libtranslate_jni.so", new File(jni, "jni/${abi}/libtranslate_jni.so"))
+					}
+				}
+			} else if (artifact.file.name.endsWith('.jar')) {
+				new File(compileLibs, artifact.file.name).bytes = artifact.file.bytes
+				if (dexed) {
+					new File(libs, artifact.file.name).bytes = artifact.file.bytes
+				}
+			}
+		}
+		def androidJar = new File(sdk, "platforms/android-${platform}/android.jar")
+		def javac = new File(System.getProperty('java.home'), 'bin/javac').path
+
+		def api = new File(work, 'api')
+		api.mkdirs()
+		getExec().exec {
+			commandLine javac, '-source', '17', '-target', '17', '-classpath', androidJar.path, '-d', api.path,
+					"${appDir}/src/main/java/ru/rezvorck/valence/translate/Engine.java", "${moduleDir}/src/stub/java/ru/rezvorck/valence/util/Logger.java"
+		}
+		def classes = new File(work, 'classes')
+		classes.mkdirs()
+		getExec().exec {
+			commandLine javac, '-source', '17', '-target', '17', '-classpath', "${compileLibs.path}/*:${api.path}:${androidJar.path}", '-d', classes.path,
+					"${moduleDir}/src/main/java/ru/rezvorck/valence/translate/mlkit/MlKitEngine.java"
+		}
+		def dex = new File(work, 'dex')
+		dex.mkdirs()
+		def classFiles = []
+		classes.eachFileRecurse { if (it.name.endsWith('.class')) classFiles << it.path }
+		def d8 = new File(sdk, "build-tools/${tools}/d8").path
+		getExec().exec {
+			commandLine d8, '--min-api', String.valueOf(minSdk), '--output', dex.path, *(classFiles + libs.listFiles().collect { it.path }.flatten())
+		}
+		def sizes = [:]
+		def hashes = [:]
+
+		abis.each { abi ->
+			def zip = zip(new File(modules, "translator_${version}-${abi}.zip"), [new Tuple('classes.dex', new File(dex, 'classes.dex')), new Tuple("lib/${abi}/libtranslate_jni.so", new File(jni, "jni/${abi}/libtranslate_jni.so"))])
+			sizes[abi] = zip.length()
+			hashes[abi] = sha256(zip)
+		}
+		def bytesMap = sizes.collect { abi, v -> "\"${abi}\", ${v}L" }.join(', ')
+		def shaMap = hashes.collect { abi, v -> "\"${abi}\", \"${v}\"" }.join(', ')
+
+		def libHashes = [:]
+		abis.each { abi -> libHashes[abi] = sha256(new File(jni, "jni/${abi}/libtranslate_jni.so")) }
+		def dexHash = sha256(new File(dex, 'classes.dex'))
+		def libMap = libHashes.collect { abi, v -> "\"${abi}\", \"${v}\"" }.join(', ')
+
+		def info = new File(appDir, 'src/main/java/ru/rezvorck/valence/translate/ModuleInfo.java')
+		def lines = [
+			"translator module ${version} - the archives of ${modules.path} (the site and its GitHub Pages mirror):",
+			"\t" + modules.listFiles().findAll { it.name.endsWith('.zip') }.collect { it.name }.sort().join('\n\t'),
+			"(a version is never reused: caches ignore query strings, a changed file under an old name comes back stale)",
+			"then paste these lines into app/src/main/java/ru/rezvorck/valence/translate/ModuleInfo.java (VERSION, BYTES, SHA256, LIB_SHA256, DEX_SHA256):",
+			"(the archive hashes and the file digests must come from the archives you upload - a rebuild under the same version is not the server's: its dex differs)",
+			"",
+			"\tstatic final String VERSION = \"${version}\";",
+			"\tprivate static final Map<String, Long> BYTES = Map.of(${bytesMap});",
+			"\tprivate static final Map<String, String> SHA256 = Map.of(${shaMap});",
+			"\tprivate static final Map<String, String> LIB_SHA256 = Map.of(${libMap});",
+			"\tprivate static final String DEX_SHA256 = \"${dexHash}\";",
+			""
+		]
+		if (info.exists()) {
+			def previous = [:]
+			def archiveHashes = info.text =~ /(?<![A-Z_])SHA256 = Map\.of\(([^)]*)\)/
+			if (archiveHashes.find()) {
+				(archiveHashes.group(1) =~ /"([a-z0-9_-]+)", "([0-9a-f]{64})"/).each { match -> previous[match[1]] = match[2] }
+			}
+			def versionMatch = (info.text =~ /VERSION = "([^"]+)"/)
+			def appVersion = versionMatch.find() ? versionMatch.group(1) : null
+			lines << "the app's ModuleInfo: version ${appVersion}" + (appVersion == version ? (previous == hashes ? ", the same hashes: nothing to edit" : ", DIFFERENT hashes: paste the lines above") : ", another version: paste the lines above (VERSION ${version})")
+		}
+		new File(out, "translator_${version}.txt").text = lines.join('\n')
+		println(lines.join('\n'))
+	}
+}
+
+def moduleOut = layout.buildDirectory.get().asFile
+tasks.register('module', TranslatorModuleTask) {
+	version = moduleVersion
+	abis = moduleAbis
+	sdk = sdkDir
+	platform = modulePlatform
+	tools = moduleBuildTools
+	minSdk = moduleMinSdk
+	out = moduleOut
+	appDir = rootProject.file('app')
+	moduleDir = projectDir
+	site = rootProject.file('site/modules')
+	artifacts = configurations.mlkit.incoming.artifacts.resolvedArtifacts
+}
+
+tasks.named('assemble') { dependsOn tasks.named('module') }
+tasks.named('build') { dependsOn tasks.named('module') }
+['assembleRelease', 'assembleDebug'].each { name ->
+	tasks.register(name) {
+		group = 'build'
+		description = 'The translator module: the archives per ABI under site/modules (the site and its GitHub Pages mirror) and the txt under build/ for the app\'s ModuleInfo.java'
+		dependsOn tasks.named('module')
+	}
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<color name="error">#FFF28B82</color>
+	<color name="bar">#FF171717</color>
+	<color name="bar_glass">#E6171717</color>
+	<color name="window">#FF0F0F0F</color>
+	<color name="input">#FF262626</color>
+	<color name="chat_bg">#FF0F0F0F</color>
+	<color name="pill">#FF262626</color>
+	<color name="mention_pill">#FFFFFFFF</color>
+	<color name="bubble_in">#FF1F1F1F</color>
+	<color name="bubble_mention">#FF353535</color>
+
+	<color name="poll_card">#FF262626</color>
+	<color name="poll_option">#FF333333</color>
+	<color name="chat_chip">#FF262626</color>
+
+	<color name="button_disabled">#FF3A3A3A</color>
+</resources>
