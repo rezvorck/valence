@@ -3991,7 +3991,7 @@ public class RoomActivity extends BaseActivity implements TimelineAdapter.Listen
 		});
 	}
 
-	static String dayLabel(Context context, long ts) {
+	public static String dayLabel(Context context, long ts) {
 		ZonedDateTime day = Instant.ofEpochMilli(ts).atZone(ZoneId.systemDefault());
 		ZonedDateTime today = ZonedDateTime.now(ZoneId.systemDefault());
 		if (day.toLocalDate().equals(today.toLocalDate())) {

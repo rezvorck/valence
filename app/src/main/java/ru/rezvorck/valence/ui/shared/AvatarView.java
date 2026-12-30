@@ -80,6 +80,7 @@ public final class AvatarView extends View {
 		canvas.drawCircle(bounds.centerX(), bounds.centerY(), size / 2f, fill);
 		text.setColor(Color.WHITE);
 		text.setTextSize(size * 0.38f);
+		ru.rezvorck.valence.ui.Fonts.paint(text, getContext());
 		String initials = initials(name);
 		float textHeight = text.descent() - text.ascent();
 		canvas.drawText(initials, bounds.centerX(), bounds.centerY() + textHeight / 2f - text.descent(), text);

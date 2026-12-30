@@ -42,6 +42,7 @@ public class UserProfileActivity extends BaseActivity {
 	private ImageLoader images;
 	private AvatarView avatar;
 	private TextView nameView;
+	private TextView presenceView;
 	private LinearLayout list;
 
 	public static Intent intent(Context context, String userId) {
@@ -67,6 +68,7 @@ public class UserProfileActivity extends BaseActivity {
 		images = new ImageLoader(this, container.executors(), container.api());
 		avatar = findViewById(R.id.profile_avatar);
 		nameView = findViewById(R.id.profile_name);
+		presenceView = findViewById(R.id.profile_presence);
 		header(R.string.profile_title);
 		list = findViewById(R.id.profile_list);
 		findViewById(R.id.button_back).setOnClickListener(view -> finish());
@@ -80,6 +82,54 @@ public class UserProfileActivity extends BaseActivity {
 		});
 		load();
 		refresh();
+		loadPresence();
+	}
+
+	private final android.os.Handler presenceHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+	private static final long PRESENCE_MS = 15_000L;
+	private final Runnable presenceTick = new Runnable() {
+		@Override
+		public void run() {
+			loadPresence();
+			presenceHandler.postDelayed(this, PRESENCE_MS);
+		}
+	};
+
+	@Override
+	protected void onStart() {
+		super.onStart();
+		presenceHandler.removeCallbacks(presenceTick);
+		presenceHandler.postDelayed(presenceTick, PRESENCE_MS);
+	}
+
+	@Override
+	protected void onStop() {
+		presenceHandler.removeCallbacks(presenceTick);
+		super.onStop();
+	}
+
+	private void loadPresence() {
+		AppContainer dependencies = container;
+		String who = user;
+		if (dependencies.api() == null) {
+			return;
+		}
+		dependencies.executors().network.execute(() -> {
+			try {
+				ru.rezvorck.valence.matrix.model.Presence presence = ru.rezvorck.valence.matrix.model.Presence.of(new ProfileApi(dependencies.api()).presence(who));
+				long now = System.currentTimeMillis();
+				Logger.i(TAG, "the presence of " + who + " is read: " + presence.state() + (presence.lastActiveAgo() == null ? "" : ", active " + presence.lastActiveAgo() / 60000 + " min ago"));
+				dependencies.executors().postToMain(() -> {
+					if (isDestroyed() || isFinishing()) {
+						return;
+					}
+					presenceView.setText(presence.describe(this, now));
+					presenceView.setVisibility(android.view.View.VISIBLE);
+				});
+			} catch (IOException | RuntimeException e) {
+				Logger.w(TAG, "the presence of " + who + " could not be read", e);
+			}
+		});
 	}
 
 	private void load() {

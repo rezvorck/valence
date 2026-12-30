@@ -23,6 +23,10 @@ public class ProfileApi {
 		return api.get("/_matrix/client/v3/profile/" + ru.rezvorck.valence.util.Forms.encodeComponent(userId)).asObject();
 	}
 
+	public JsonObject presence(String userId) throws IOException {
+		return api.get("/_matrix/client/v3/presence/" + ru.rezvorck.valence.util.Forms.encodeComponent(userId) + "/status").asObject();
+	}
+
 	public void setDisplayname(String userId, String name) throws IOException {
 		api.put("/_matrix/client/v3/profile/" + ru.rezvorck.valence.util.Forms.encodeComponent(userId) + "/displayname", Json.object().put("displayname", name));
 	}

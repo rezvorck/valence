@@ -60,6 +60,7 @@ public final class BubbleTextView extends TextView {
 		tailPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12f, getResources().getDisplayMetrics()));
 		tailPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.NORMAL));
 		gapWidth = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 6f, getResources().getDisplayMetrics()));
+		ru.rezvorck.valence.ui.Fonts.paint(tailPaint, context);
 	}
 
 	public static String stateText(@NonNull Context context, @NonNull Tail state) {
@@ -169,6 +170,7 @@ public final class BubbleTextView extends TextView {
 
 		TextPaint paint = new TextPaint();
 		paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12f, context.getResources().getDisplayMetrics()));
+		ru.rezvorck.valence.ui.Fonts.paint(paint, context);
 		int size = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 13f, context.getResources().getDisplayMetrics()));
 		int lift = (int) Math.ceil(paint.descent());
 		if (edited) {

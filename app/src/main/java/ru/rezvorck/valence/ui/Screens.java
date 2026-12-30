@@ -269,6 +269,20 @@ public final class Screens {
 	public static final String BACKGROUND_ROW = "background";
 	public static final int REQUEST_BACKGROUND = 48;
 
+	public static String pickName(android.content.ContentResolver resolver, android.net.Uri uri) {
+		String name = null;
+		try (android.database.Cursor cursor = resolver.query(uri, null, null, null, null)) {
+			if (cursor != null && cursor.moveToFirst()) {
+				int column = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+				if (column >= 0) {
+					name = cursor.getString(column);
+				}
+			}
+		} catch (Exception ignored) {
+		}
+		return name == null ? "" : name.replaceAll("\\.[A-Za-z0-9]{1,5}$", "");
+	}
+
 	public static final String BATTERY_ROW = "battery";
 	public static final int REQUEST_BATTERY = 49;
 
@@ -475,6 +489,7 @@ public final class Screens {
 		row(activity, list, R.string.settings_theme, themeName(activity, settings.themeMode()), (dialog, which) -> pickTheme(activity, settings));
 		row(activity, list, R.string.settings_accent, activity.getString(settings.accent().nameRes), (dialog, which) -> pickAccent(activity, settings));
 		row(activity, list, R.string.settings_text_size, textSizeName(activity, settings.fontScale()), (dialog, which) -> pickTextSize(activity, settings));
+		row(activity, list, R.string.settings_font, Fonts.name(activity, settings), (dialog, which) -> Fonts.pick(activity, settings));
 
 		View background = row(activity, list, R.string.settings_chat_background, chatBackgroundName(activity, settings), (dialog, which) -> pickChatBackground(activity, settings));
 		background.setTag(BACKGROUND_ROW);
@@ -799,6 +814,13 @@ public final class Screens {
 
 	private static void about(Activity activity, AppContainer container, ViewGroup list) {
 		aboutHeader(activity, container, list);
+		row(activity, list, R.string.update_check, null, (dialog, which) -> ru.rezvorck.valence.util.Updates.check(activity, true, tag -> {
+			if (tag == null) {
+				android.widget.Toast.makeText(activity, activity.getString(R.string.update_none, container.versionName()), android.widget.Toast.LENGTH_SHORT).show();
+			} else {
+				ru.rezvorck.valence.util.Updates.open(activity, ru.rezvorck.valence.util.Updates.RELEASES + "/tag/" + tag);
+			}
+		}));
 		row(activity, list, R.string.settings_website, ServerName.withoutScheme(SITE), (dialog, which) -> open(activity, SITE));
 		row(activity, list, R.string.settings_privacy, null, (dialog, which) -> open(activity, SITE + "privacy.html"));
 		row(activity, list, R.string.settings_terms, null, (dialog, which) -> open(activity, SITE + "terms.html"));

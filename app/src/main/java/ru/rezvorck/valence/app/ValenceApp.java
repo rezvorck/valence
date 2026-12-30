@@ -52,6 +52,7 @@ public class ValenceApp extends Application {
 		MainWatchdog.start(this);
 		container.settings().applyThemeMode(this);
 
+		ru.rezvorck.valence.util.Updates.check(this, false, null);
 		container.executors().db.execute(() -> {
 			if (container.database().events().deleteUnordered() > 0) {
 				container.database().rooms().resetMessagesTokens();

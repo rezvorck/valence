@@ -51,6 +51,9 @@ public final class Settings {
 	private static final String KEY_RECENT_EMOJI = "recent_emoji";
 	private static final String KEY_RECENT_STICKERS = "recent_stickers";
 	private static final String KEY_MEDIA = "media";
+	private static final String KEY_FONT = "font_path";
+	private static final String KEY_UPDATE_CHECK = "update_check";
+	private static final String KEY_FONT_NAME = "font_name";
 	private static final String KEY_BACKGROUND_SYNC = "background_sync";
 	private static final String KEY_NOTIFICATION_SOUND = "notification_sound";
 	private static final String KEY_CALL_RINGTONE = "call_ringtone";
@@ -192,6 +195,26 @@ public final class Settings {
 
 	public void setFontScale(float scale) {
 		prefs.edit().putFloat(KEY_FONT_SCALE, scale).apply();
+	}
+
+	public long lastUpdateCheck() {
+		return prefs.getLong(KEY_UPDATE_CHECK, 0L);
+	}
+
+	public void setLastUpdateCheck(long at) {
+		prefs.edit().putLong(KEY_UPDATE_CHECK, at).apply();
+	}
+
+	public String fontPath() {
+		return prefs.getString(KEY_FONT, "");
+	}
+
+	public String fontName() {
+		return prefs.getString(KEY_FONT_NAME, "");
+	}
+
+	public void setFont(String path, String label) {
+		prefs.edit().putString(KEY_FONT, path == null ? "" : path).putString(KEY_FONT_NAME, label == null ? "" : label).apply();
 	}
 
 	public boolean translatorEnabled() {

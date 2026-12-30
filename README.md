@@ -30,7 +30,8 @@ downloaded from the site when it is switched on.
 * **Search.** The chat list, and the server-side search of a room (unencrypted rooms).
 * **Notifications.** Per room - all messages, mentions only or silent - by push where the device offers it,
   through UnifiedPush, or an optional background sync.
-* **Appearance.** Light, dark or the system theme, the text size, colour schemes; more languages can be added.
+* **Appearance.** Light, dark or the system theme, the text size, colour schemes, a font of choice (the system one, several free fonts
+  downloaded from the site when picked - SIL Open Font License, the licences in `site/fonts` - or the user's own file); more languages can be added.
 * **The journal.** An in-app log of what the app did; it carries no message texts or other private data and leaves
   the device only when the user shares it.
 

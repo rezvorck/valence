@@ -45,14 +45,12 @@ import ru.rezvorck.valence.R;
 import ru.rezvorck.valence.app.AppContainer;
 import ru.rezvorck.valence.data.EventEntity;
 import ru.rezvorck.valence.data.ReceiptEntity;
-import ru.rezvorck.valence.data.RoomAccountDataEntity;
 import ru.rezvorck.valence.data.RoomEntity;
 import ru.rezvorck.valence.data.RoomMemberEntity;
 import ru.rezvorck.valence.data.Session;
 import ru.rezvorck.valence.data.UserEntity;
 import ru.rezvorck.valence.json.Json;
 import ru.rezvorck.valence.json.JsonObject;
-import ru.rezvorck.valence.json.JsonParseException;
 import ru.rezvorck.valence.matrix.api.RoomApi;
 import ru.rezvorck.valence.matrix.model.Membership;
 import ru.rezvorck.valence.media.ImageLoader;
@@ -1224,7 +1222,7 @@ public class MainActivity extends BaseActivity {
 			if (!Membership.JOIN.equals(row.room.membership)) {
 				return false;
 			}
-			showRoomMenu(row.room, row.muted);
+			RoomMenu.show(MainActivity.this, container(), row.room, row.muted, roomTitleFast(row.room));
 			return true;
 		}
 	}
@@ -1260,88 +1258,6 @@ public class MainActivity extends BaseActivity {
 		});
 	}
 
-	private void showRoomMenu(RoomEntity room, boolean muted) {
-		String title = roomTitleFast(room);
-		String[] items = {
-				getString(room.isFavorite ? R.string.room_action_unfavourite : R.string.room_action_favourite),
-				getString(muted ? R.string.room_action_unmute : R.string.room_action_mute),
-				getString(R.string.room_action_leave),
-		};
-		new AlertDialog.Builder(this)
-				.setTitle(title)
-				.setItems(items, (dialog, which) -> {
-					if (which == 0) {
-						setTag(room, RoomApi.TAG_FAVOURITE, !room.isFavorite);
-					} else if (which == 1) {
-						ru.rezvorck.valence.ui.RoomNotifications.toggleMute(this, container(), room);
-					} else {
-						confirmLeave(room, title);
-					}
-				})
-				.show();
-	}
-
-	private void setTag(RoomEntity room, String tag, boolean enabled) {
-		if (roomApi == null || selfUserId == null) {
-			return;
-		}
-		AppContainer container = container();
-		container.executors().network.execute(() -> {
-			try {
-				JsonObject tags = container.executors().db.submit(() -> {
-					RoomAccountDataEntity stored = container.database().roomAccountData().get(room.roomId, "m.tag");
-					try {
-						return stored == null ? Json.object() : Json.parse(stored.content).asObject().objectOr("tags", Json.object());
-					} catch (JsonParseException e) {
-						return Json.object();
-					}
-				}).get();
-				JsonObject updated = Json.object();
-				for (String key : tags.keys()) {
-					if (!key.equals(tag)) {
-						updated.put(key, tags.get(key));
-					}
-				}
-				if (enabled) {
-					updated.put(tag, Json.object().put("order", "0.5"));
-				}
-				roomApi.setTags(selfUserId, room.roomId, updated);
-			} catch (Exception e) {
-				Logger.w(TAG, "tag update failed", e);
-				container.executors().postToMain(() -> toast(getString(R.string.room_request_failed, e.getMessage())));
-			}
-		});
-	}
-
-	private void confirmLeave(RoomEntity room, String title) {
-		new AlertDialog.Builder(this)
-				.setMessage(getString(R.string.leave_confirm, title))
-				.setPositiveButton(R.string.room_action_leave, (dialog, which) -> {
-					if (roomApi == null) {
-						return;
-					}
-					AppContainer container = container();
-					container.executors().network.execute(() -> {
-						try {
-							roomApi.leave(room.roomId);
-							try {
-								roomApi.forget(room.roomId);
-							} catch (IOException | RuntimeException e) {
-								Logger.w(TAG, "forget failed (harmless)", e);
-							}
-							container.executors().db.execute(() -> {
-								container.database().rooms().delete(room.roomId);
-								container.db().touch("rooms");
-							});
-						} catch (IOException | RuntimeException e) {
-							Logger.w(TAG, "leave failed", e);
-							container.executors().postToMain(() -> toast(getString(R.string.room_request_failed, e.getMessage())));
-						}
-					});
-				})
-				.setNegativeButton(android.R.string.cancel, null)
-				.show();
-	}
 
 	static final class RoomListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 		interface Listener {

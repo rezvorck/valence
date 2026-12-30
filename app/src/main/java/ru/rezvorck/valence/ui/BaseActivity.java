@@ -67,6 +67,7 @@ public abstract class BaseActivity extends Activity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		container = ValenceApp.container(this);
+		ru.rezvorck.valence.ui.Fonts.install(this);
 		setTheme(container().settings().themeStyle(isNightMode()));
 
 		setRequestedOrientation(container().settings().portraitOnly() ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT

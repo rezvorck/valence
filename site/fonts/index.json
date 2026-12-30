@@ -1,0 +1,26 @@
+[
+ {
+  "name": "Manrope",
+  "file": "Manrope.ttf",
+  "bytes": 164700,
+  "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+ },
+ {
+  "name": "Rubik",
+  "file": "Rubik.ttf",
+  "bytes": 359804,
+  "sha256": "1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88"
+ },
+ {
+  "name": "Nunito",
+  "file": "Nunito.ttf",
+  "bytes": 276932,
+  "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207"
+ },
+ {
+  "name": "PT Sans",
+  "file": "PTSans.ttf",
+  "bytes": 442960,
+  "sha256": "9cc831490532009bae2b3ce0d39c62adfc889060beb421593bfd9d2396d0f10a"
+ }
+]

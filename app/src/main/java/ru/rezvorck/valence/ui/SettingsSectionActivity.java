@@ -49,6 +49,9 @@ public final class SettingsSectionActivity extends BaseActivity {
 		if (ru.rezvorck.valence.ui.security.KeyFiles.onActivityResult(this, container(), requestCode, resultCode, data)) {
 			return;
 		}
+		if (ru.rezvorck.valence.ui.Fonts.picked(this, container().settings(), requestCode, resultCode, data)) {
+			return;
+		}
 		if (requestCode == Screens.REQUEST_BACKGROUND) {
 			if (resultCode == RESULT_OK) {
 				Screens.chatBackgroundPicked(this, data);

@@ -1,5 +1,6 @@
 package ru.rezvorck.valence.ui.room;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.view.LayoutInflater;
@@ -85,6 +86,13 @@ public final class ForumRoomsAdapter extends RecyclerView.Adapter<ForumRoomsAdap
 			holder.badge.setVisibility(View.GONE);
 		}
 		holder.itemView.setOnClickListener(view -> context.startActivity(RoomActivity.intent(context, room.roomId)));
+		holder.itemView.setOnLongClickListener(view -> {
+			if (!(context instanceof Activity activity) || !ru.rezvorck.valence.matrix.model.Membership.JOIN.equals(room.membership)) {
+				return false;
+			}
+			ru.rezvorck.valence.ui.home.RoomMenu.show(activity, ru.rezvorck.valence.app.ValenceApp.container(activity), room, row.muted, row.title);
+			return true;
+		});
 	}
 
 	@Override
