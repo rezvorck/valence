@@ -61,6 +61,7 @@
 				android:layout_height="wrap_content"
 				android:layout_marginStart="8dp"
 				android:textAppearance="?android:attr/textAppearanceSmall"
+				android:textSize="12sp"
 				android:textColor="?android:attr/textColorSecondary" />
 		</LinearLayout>
 

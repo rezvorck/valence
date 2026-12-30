@@ -9,7 +9,6 @@ import android.graphics.Typeface;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -18,7 +17,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.List;
 import java.util.Map;
 import ru.rezvorck.valence.R;
@@ -30,7 +29,7 @@ import ru.rezvorck.valence.json.JsonObject;
 import ru.rezvorck.valence.util.Logger;
 
 public final class Fonts {
-	private static final String TAG = "Theme";
+	private static final String TAG = "Fonts";
 	private static final String INDEX = "index.json";
 	private static final String CUSTOM = "custom.ttf";
 	private static final long OWN_LIMIT = 16L * 1024 * 1024;
@@ -39,7 +38,7 @@ public final class Fonts {
 
 	public record Entry(String name, String file, long bytes, String sha256) {}
 
-	private static final Map<String, Typeface> CACHE = new HashMap<>();
+	private static final Map<String, Typeface> CACHE = new ConcurrentHashMap<>();
 	private static volatile List<Entry> catalog = List.of();
 
 	private Fonts() {}
@@ -80,6 +79,24 @@ public final class Fonts {
 		view.setTypeface(typeface, current == null ? Typeface.NORMAL : current.getStyle());
 	}
 
+	public static void style(TextView view, int style) {
+		view.setTypeface(typeface(view.getContext()), style);
+	}
+
+	public static boolean forget(Context context) {
+		File folder = folder(context);
+		File[] files = folder.listFiles();
+		if (files != null) {
+			for (File file : files) {
+				file.delete();
+			}
+		}
+		CACHE.clear();
+		boolean used = !ValenceApp.container(context).settings().fontPath().isEmpty();
+		ValenceApp.container(context).settings().setFont("", "");
+		return used;
+	}
+
 	public static void paint(android.graphics.Paint paint, Context context) {
 		Typeface typeface = typeface(context);
 		if (typeface != null) {
@@ -107,17 +124,6 @@ public final class Fonts {
 			activity.getLayoutInflater().setFactory2(new Factory());
 		} catch (IllegalStateException e) {
 			Logger.w(TAG, "the layout factory is taken: the font is applied to the inflated views only");
-		}
-	}
-
-	public static void walk(View view) {
-		if (view instanceof TextView text) {
-			apply(text);
-		}
-		if (view instanceof ViewGroup group) {
-			for (int i = 0; i < group.getChildCount(); i++) {
-				walk(group.getChildAt(i));
-			}
 		}
 	}
 

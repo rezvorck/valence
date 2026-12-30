@@ -27,6 +27,13 @@ public class NotificationActions extends BroadcastReceiver {
 	private static final String ACTION_RETRY = "ru.rezvorck.valence.action.RETRY";
 	private static final String ACTION_CANCEL = "ru.rezvorck.valence.action.CANCEL";
 	private static final String EXTRA_TXN = "txn";
+	private static final String ACTION_UPDATE_DISMISSED = "ru.rezvorck.valence.action.UPDATE_DISMISSED";
+	private static final String EXTRA_TAG = "tag";
+
+	public static PendingIntent updateDismissed(Context context, String tag) {
+		Intent intent = new Intent(context, NotificationActions.class).setAction(ACTION_UPDATE_DISMISSED).putExtra(EXTRA_TAG, tag);
+		return PendingIntent.getBroadcast(context, ("update:" + tag).hashCode(), intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+	}
 
 	static PendingIntent retry(Context context, String transactionId) {
 		Intent intent = new Intent(context, NotificationActions.class).setAction(ACTION_RETRY).putExtra(EXTRA_TXN, transactionId);
@@ -58,6 +65,13 @@ public class NotificationActions extends BroadcastReceiver {
 	public void onReceive(Context context, Intent intent) {
 		PendingResult pending = goAsync();
 		AppContainer container = ValenceApp.container(context);
+		if (ACTION_UPDATE_DISMISSED.equals(intent.getAction())) {
+			String tag = intent.getStringExtra(EXTRA_TAG);
+			container.settings().setUpdateDismissed(tag == null ? "" : tag, System.currentTimeMillis());
+			Logger.i(TAG, "the update notification is dismissed: " + tag);
+			pending.finish();
+			return;
+		}
 		String transactionId = intent.getStringExtra(EXTRA_TXN);
 		if (transactionId != null) {
 			if (ACTION_RETRY.equals(intent.getAction())) {

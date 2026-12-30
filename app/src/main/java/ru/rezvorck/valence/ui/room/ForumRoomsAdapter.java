@@ -71,7 +71,7 @@ public final class ForumRoomsAdapter extends RecyclerView.Adapter<ForumRoomsAdap
 		int secondary = Screens.textColorSecondary(context);
 		boolean unread = room.notificationCount > 0 || room.highlightCount > 0;
 		boolean invite = ru.rezvorck.valence.matrix.model.Membership.INVITE.equals(room.membership);
-		holder.title.setTypeface(null, unread || invite ? Typeface.BOLD : Typeface.NORMAL);
+		ru.rezvorck.valence.ui.Fonts.style(holder.title, unread || invite ? Typeface.BOLD : Typeface.NORMAL);
 		holder.time.setText(Screens.time(row.timestamp));
 		holder.time.setTextColor(unread ? accent : secondary);
 		holder.pin.setVisibility(room.isFavorite ? View.VISIBLE : View.GONE);

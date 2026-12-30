@@ -47,7 +47,7 @@ public final class RoomMenu {
 				.show();
 	}
 
-	public static void markRead(Activity activity, AppContainer container, RoomEntity room) {
+	private static void markRead(Activity activity, AppContainer container, RoomEntity room) {
 		ru.rezvorck.valence.notification.Notifications.dismiss(activity, room.roomId);
 		EventEntity last;
 		try {

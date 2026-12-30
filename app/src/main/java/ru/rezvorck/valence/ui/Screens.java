@@ -454,6 +454,10 @@ public final class Screens {
 				container.executors().postToMain(() -> android.webkit.WebStorage.getInstance().deleteAllData());
 			}
 			boolean archive = ru.rezvorck.valence.translate.Module.forgetArchive(context);
+			boolean fonts = Fonts.forget(context);
+			if (fonts) {
+				container.executors().postToMain(BaseActivity::recreateAllForAppearance);
+			}
 			int backgrounds = 0;
 			String kept = settings.chatBackground();
 			File[] earlier = new File(context.getFilesDir(), "backgrounds").listFiles((dir, name) -> !name.equals(kept));
@@ -472,7 +476,7 @@ public final class Screens {
 				}
 				Toast.makeText(context, R.string.settings_cache_cleared, Toast.LENGTH_SHORT).show();
 			});
-			Logger.i(TAG, "the cache is cleared: " + (archive ? "the archive, " : "") + backgrounds + " background(s), the recents");
+			Logger.i(TAG, "the cache is cleared: " + (archive ? "the archive, " : "") + (fonts ? "the fonts, " : "") + backgrounds + " background(s), the recents");
 		});
 	}
 

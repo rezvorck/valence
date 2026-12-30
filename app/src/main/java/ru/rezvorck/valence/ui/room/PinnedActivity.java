@@ -64,7 +64,7 @@ public class PinnedActivity extends BaseActivity {
 		TextView title = new TextView(this);
 		title.setText(R.string.pinned_title);
 		title.setTextAppearance(android.R.style.TextAppearance_Material_Large);
-		title.setTypeface(null, android.graphics.Typeface.BOLD);
+		ru.rezvorck.valence.ui.Fonts.style(title, android.graphics.Typeface.BOLD);
 		title.setTextColor(Screens.textColorPrimary(this));
 		title.setGravity(Gravity.CENTER);
 		header.addView(title, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));

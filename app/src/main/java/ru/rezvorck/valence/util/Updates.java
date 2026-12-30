@@ -45,7 +45,12 @@ public final class Updates {
 					String tag = release.stringOr("tag_name", null);
 					if (tag != null && newer(tag, container.versionName())) {
 						fresh = tag;
-						notify(context, tag, release.stringOr("html_url", RELEASES));
+						boolean postponed = tag.equals(container.settings().updateDismissed()) && now - container.settings().updateDismissedAt() < INTERVAL;
+						if (postponed) {
+							Logger.i(TAG, "the update notification of " + tag + " was dismissed today: it returns tomorrow");
+						} else {
+							notify(context, tag, release.stringOr("html_url", RELEASES));
+						}
 					}
 					Logger.i(TAG, "the latest release is " + tag + ", the installed is " + container.versionName());
 				}
@@ -96,6 +101,7 @@ public final class Updates {
 				.setContentTitle(context.getString(R.string.update_available, tag))
 				.setContentText(context.getString(R.string.update_open))
 				.setContentIntent(open)
+				.setDeleteIntent(ru.rezvorck.valence.notification.NotificationActions.updateDismissed(context, tag))
 				.setAutoCancel(true)
 				.build();
 		manager.notify(ID, notification);

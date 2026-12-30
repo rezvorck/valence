@@ -53,6 +53,8 @@ public final class Settings {
 	private static final String KEY_MEDIA = "media";
 	private static final String KEY_FONT = "font_path";
 	private static final String KEY_UPDATE_CHECK = "update_check";
+	private static final String KEY_UPDATE_DISMISSED = "update_dismissed";
+	private static final String KEY_UPDATE_DISMISSED_AT = "update_dismissed_at";
 	private static final String KEY_FONT_NAME = "font_name";
 	private static final String KEY_BACKGROUND_SYNC = "background_sync";
 	private static final String KEY_NOTIFICATION_SOUND = "notification_sound";
@@ -203,6 +205,18 @@ public final class Settings {
 
 	public void setLastUpdateCheck(long at) {
 		prefs.edit().putLong(KEY_UPDATE_CHECK, at).apply();
+	}
+
+	public String updateDismissed() {
+		return prefs.getString(KEY_UPDATE_DISMISSED, "");
+	}
+
+	public long updateDismissedAt() {
+		return prefs.getLong(KEY_UPDATE_DISMISSED_AT, 0L);
+	}
+
+	public void setUpdateDismissed(String tag, long at) {
+		prefs.edit().putString(KEY_UPDATE_DISMISSED, tag).putLong(KEY_UPDATE_DISMISSED_AT, at).apply();
 	}
 
 	public String fontPath() {

@@ -800,7 +800,7 @@ public final class TimelineAdapter extends RecyclerView.Adapter<RecyclerView.Vie
 			holder.body.setLinkTextColor(timeColor);
 			boolean italic = m.redacted() || "m.room.encrypted".equals(m.event.type);
 			holder.body.setAlpha(m.redacted() ? 0.6f : 1f);
-			holder.body.setTypeface(null, italic ? Typeface.ITALIC : Typeface.NORMAL);
+			ru.rezvorck.valence.ui.Fonts.style(holder.body, italic ? Typeface.ITALIC : Typeface.NORMAL);
 			holder.body.setBody(bodyText(context, m, pills(context, m)), time, tail, m.edited, timeColor, timeColor);
 			holder.body.colorLinks(timeColor);
 			holder.body.setOnClickListener(failed ? view -> listener.onRetry(m) : view -> listener.onMessageTap(m));
@@ -1281,7 +1281,7 @@ public final class TimelineAdapter extends RecyclerView.Adapter<RecyclerView.Vie
 			words.setText(text);
 			words.setTextColor(mine ? chosen : primary);
 			words.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
-			words.setTypeface(null, mine && own ? Typeface.BOLD : Typeface.NORMAL);
+			ru.rezvorck.valence.ui.Fonts.style(words, mine && own ? Typeface.BOLD : Typeface.NORMAL);
 
 			line.addView(words, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 			if (!poll.ended) {

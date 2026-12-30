@@ -638,7 +638,7 @@
 	<string name="font_system">Системный</string>
 	<string name="font_own">Свой шрифт…</string>
 	<string name="font_custom">Свой</string>
-	<string name="font_download">" · скачать %1$d КБ"</string>
+	<string name="font_download">" · %1$d КБ"</string>
 	<string name="font_downloading">Скачивание %1$s…</string>
 	<string name="font_failed">Не удалось загрузить шрифт</string>
 	<string name="settings_portrait">Только портретная ориентация</string>

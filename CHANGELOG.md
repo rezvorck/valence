@@ -1,6 +1,21 @@
 Changelog
 =========
 
+1.0.1 - 30 December 2026
+------------------------
+
+* Sending: a picture, a video, a file or a voice message appears in the chat at once as it will look, with a notification for the upload and the
+  send (retry after a failure, swipe to cancel); media, stickers, polls and locations work inside threads.
+* Threads: replies, reactions and edits show inside the thread; the room's thread line is updated at once.
+* The timeline: the highlight of a jumped-to message stays until Back; messages keep the order of their publication after a jump to a pinned,
+  a forwarded or a found message; a reply to your message counts as a mention.
+* The profile of a user shows the presence (online, last seen), refreshed while it is open.
+* Appearance: a font of choice - the system one, free fonts downloaded on demand (SIL Open Font License) or your own file.
+* A check for updates (once a day and from «About») with a notification leading to the release page; «Mark as read» in the chat list and in the
+  forum's room list; «Clear cache» also removes the downloaded fonts.
+* Fixes: a tap on a message opens its menu; Back clears a selection first; the time of a message is the same size in every bubble; the
+  live-location card stands at the time of its start; the journal carries no file names, push topics or tokens.
+
 1.0.0 - 29 December 2026
 ------------------------
 
