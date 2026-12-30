@@ -15,6 +15,8 @@ Changelog
   forum's room list; «Clear cache» also removes the downloaded fonts.
 * Fixes: a tap on a message opens its menu; Back clears a selection first; the time of a message is the same size in every bubble; the
   live-location card stands at the time of its start; the journal carries no file names, push topics or tokens.
+* The font picker opens at once when the list is known and no longer closes the app when the list arrives after the screen is gone.
+* The report of the previous crash is read off the main thread and logged.
 
 1.0.0 - 29 December 2026
 ------------------------

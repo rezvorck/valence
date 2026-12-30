@@ -624,6 +624,7 @@ Tap Cancel to keep the translator off.</string>
 	<string name="font_custom">Own</string>
 	<string name="font_download">" · %1$d KB"</string>
 	<string name="font_downloading">Downloading %1$s…</string>
+	<string name="font_loading">Loading the font list…</string>
 	<string name="font_failed">The font could not be loaded</string>
 	<string name="settings_portrait">Portrait orientation only</string>
 	<string name="settings_chat_background">Room background</string>

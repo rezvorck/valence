@@ -577,26 +577,39 @@ public class MainActivity extends BaseActivity {
 			return;
 		}
 		crashShown = true;
-		String crash = CrashLog.lastCrash(getApplication());
-		if (crash == null) {
-			return;
-		}
-		CrashLog.clear(getApplication());
-		AlertDialog dialog = new AlertDialog.Builder(this)
-				.setTitle(R.string.crash_title)
-				.setMessage(crash)
-				.setPositiveButton(R.string.crash_copy, (d, which) -> {
-					android.content.ClipboardManager clipboard = getSystemService(android.content.ClipboardManager.class);
-					if (clipboard != null) {
-						clipboard.setPrimaryClip(android.content.ClipData.newPlainText("crash", crash));
-						android.widget.Toast.makeText(this, R.string.message_copied, android.widget.Toast.LENGTH_SHORT).show();
-					}
-				})
-				.setNegativeButton(android.R.string.cancel, null)
-				.show();
-		android.widget.TextView text = dialog.findViewById(android.R.id.message);
-		if (text != null) {
-			text.setTextIsSelectable(true);
+		container().executors().io.execute(() -> {
+			String crash = CrashLog.lastCrash(getApplication());
+			CrashLog.clear(getApplication());
+			container().executors().postToMain(() -> {
+				if (crash == null || isFinishing() || isDestroyed()) {
+					return;
+				}
+				showCrashDialog(crash);
+			});
+		});
+	}
+
+	private void showCrashDialog(String crash) {
+		try {
+			AlertDialog dialog = new AlertDialog.Builder(this)
+					.setTitle(R.string.crash_title)
+					.setMessage(crash)
+					.setPositiveButton(R.string.crash_copy, (d, which) -> {
+						android.content.ClipboardManager clipboard = getSystemService(android.content.ClipboardManager.class);
+						if (clipboard != null) {
+							clipboard.setPrimaryClip(android.content.ClipData.newPlainText("crash", crash));
+							android.widget.Toast.makeText(this, R.string.message_copied, android.widget.Toast.LENGTH_SHORT).show();
+						}
+					})
+					.setNegativeButton(android.R.string.cancel, null)
+					.show();
+			android.widget.TextView text = dialog.findViewById(android.R.id.message);
+			if (text != null) {
+				text.setTextIsSelectable(true);
+			}
+			Logger.i(TAG, "the last crash is shown as a dialog");
+		} catch (android.view.WindowManager.BadTokenException e) {
+			Logger.w(TAG, "the last crash dialog could not be shown", e);
 		}
 	}
 

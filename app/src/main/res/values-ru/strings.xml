@@ -640,6 +640,7 @@
 	<string name="font_custom">Свой</string>
 	<string name="font_download">" · %1$d КБ"</string>
 	<string name="font_downloading">Скачивание %1$s…</string>
+	<string name="font_loading">Загрузка списка шрифтов…</string>
 	<string name="font_failed">Не удалось загрузить шрифт</string>
 	<string name="settings_portrait">Только портретная ориентация</string>
 	<string name="settings_chat_background">Фон комнаты</string>

@@ -172,10 +172,20 @@ public final class Fonts {
 	}
 
 	public static void pick(Activity activity, Settings settings) {
+		if (!catalog.isEmpty()) {
+			showPicker(activity, settings, catalog);
+			return;
+		}
+		android.widget.Toast.makeText(activity, R.string.font_loading, android.widget.Toast.LENGTH_SHORT).show();
 		ru.rezvorck.valence.app.AppContainer container = ValenceApp.container(activity);
 		container.executors().network.execute(() -> {
 			List<Entry> entries = catalog(activity, container);
-			container.executors().postToMain(() -> showPicker(activity, settings, entries));
+			container.executors().postToMain(() -> {
+				if (activity.isFinishing() || activity.isDestroyed()) {
+					return;
+				}
+				showPicker(activity, settings, entries);
+			});
 		});
 	}
 
@@ -217,6 +227,9 @@ public final class Fonts {
 	}
 
 	private static void showPicker(Activity activity, Settings settings, List<Entry> entries) {
+		if (activity.isFinishing() || activity.isDestroyed()) {
+			return;
+		}
 		List<String> items = new ArrayList<>();
 		items.add(activity.getString(R.string.font_system));
 		for (Entry entry : entries) {
@@ -252,6 +265,7 @@ public final class Fonts {
 				})
 				.setNegativeButton(android.R.string.cancel, null)
 				.show();
+		Logger.i(TAG, "the font list is shown: " + entries.size() + " preset(s)");
 	}
 
 	private static void download(Activity activity, Settings settings, Entry entry, File file) {
