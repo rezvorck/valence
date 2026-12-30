@@ -17,6 +17,11 @@ Changelog
   live-location card stands at the time of its start; the journal carries no file names, push topics or tokens.
 * The font picker opens at once when the list is known and no longer closes the app when the list arrives after the screen is gone.
 * The report of the previous crash is read off the main thread and logged.
+* A tap on any sticker opens its pack when the pack is installed (the sticker is looked up by its address), with or without the pack link
+  the app adds to its own stickers; an unknown pack opens the stickers with a note.
+* The thread line of a message (the count and the last reply) is updated at once as a reply arrives.
+* The notification mode of a room (the dialog and the mute toggle) opens from the stored rules at once; the rules are refreshed in the
+  background.
 
 1.0.0 - 29 December 2026
 ------------------------

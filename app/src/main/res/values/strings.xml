@@ -692,6 +692,7 @@ Tap Cancel to keep the translator off.</string>
 	<string name="stickers_searching">Searching…</string>
 	<string name="stickers_not_found">Nothing found</string>
 	<string name="stickers_failed">The stickers could not be fetched: %1$s</string>
+	<string name="stickers_pack_unknown">The pack of this sticker is not installed; look for it in the search</string>
 	<string name="stickers_add_button">Add (%1$d)</string>
 	<string name="stickers_adding">Adding… %1$d of %2$d</string>
 	<string name="stickers_added">Sticker pack %1$s added</string>

@@ -19,6 +19,9 @@ public interface StickerDao {
 	@Query("SELECT * FROM sticker_items WHERE packId = :packId ORDER BY place ASC")
 	List<StickerItemEntity> items(String packId);
 
+	@Query("SELECT packId FROM sticker_items WHERE url = :url LIMIT 1")
+	String packOf(String url);
+
 	@Insert(onConflict = OnConflictStrategy.REPLACE)
 	void insertPack(StickerPackEntity pack);
 

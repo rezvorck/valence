@@ -1078,15 +1078,18 @@ public class RoomActivity extends BaseActivity implements TimelineAdapter.Listen
 	}
 
 	private void openStickerPack(TimelineRows.Message m) {
-		String link = m.stickerPack;
-		if (link == null || roomId == null) {
+		if (roomId == null) {
 			return;
 		}
 		AppContainer c = container();
-		String byAddress = StickerPacks.installedIdOf(link);
+		String link = m.stickerPack;
+		String byAddress = link == null ? null : StickerPacks.installedIdOf(link);
 		c.executors().db.execute(() -> {
-			String installed = byAddress != null && c.database().stickers().pack(byAddress) != null ? byAddress : null;
-			if (installed == null) {
+			String installed = m.url == null ? null : c.database().stickers().packOf(m.url);
+			if (installed == null && byAddress != null && c.database().stickers().pack(byAddress) != null) {
+				installed = byAddress;
+			}
+			if (installed == null && link != null) {
 				for (ru.rezvorck.valence.data.StickerPackEntity pack : c.database().stickers().packs()) {
 					if (link.equals(c.settings().packLink(pack.id))) {
 						installed = pack.id;
@@ -1095,10 +1098,17 @@ public class RoomActivity extends BaseActivity implements TimelineAdapter.Listen
 				}
 			}
 			final String packId = installed;
+			final boolean known = link != null;
 			runOnUiThread(() -> {
 				if (packId != null) {
 					openStickerPanel(packId);
 					Logger.i(TAG, "a sticker's pack is installed already: its tab is shown");
+					return;
+				}
+				if (!known) {
+					openStickerPanel(null);
+					showStickerNoteText(getString(R.string.stickers_pack_unknown));
+					Logger.i(TAG, "the pack of a sticker is unknown: no pack link, not among the installed packs");
 					return;
 				}
 				openStickerPanel(null);

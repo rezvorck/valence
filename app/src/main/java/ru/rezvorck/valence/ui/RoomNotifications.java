@@ -98,79 +98,103 @@ public final class RoomNotifications {
 	}
 
 	public static void read(Activity activity, AppContainer container, RoomEntity room, java.util.function.Consumer<NotificationMode> then, boolean quiet) {
+		container.executors().db.execute(() -> {
+			JsonObject stored = ru.rezvorck.valence.data.PushRuleModes.global(container.database());
+			NotificationMode local = NotificationMode.of(stored, room.roomId);
+			if (stored != null) {
+				container.executors().postToMain(() -> {
+					if (!activity.isDestroyed() && !activity.isFinishing()) {
+						then.accept(local);
+					}
+				});
+			}
+			refresh(container, room, global -> {
+				NotificationMode fresh = NotificationMode.of(global, room.roomId);
+				if (stored == null || fresh != local) {
+					container.executors().postToMain(() -> {
+						if (!activity.isDestroyed() && !activity.isFinishing()) {
+							then.accept(fresh);
+						}
+					});
+				}
+			}, quiet ? null : failure -> container.executors().postToMain(() -> {
+				if (!activity.isDestroyed() && !activity.isFinishing()) {
+					Toast.makeText(activity, activity.getString(R.string.room_request_failed, failure), Toast.LENGTH_LONG).show();
+				}
+			}));
+		});
+	}
+
+	private static void refresh(AppContainer container, RoomEntity room, java.util.function.Consumer<JsonObject> then, java.util.function.Consumer<String> failure) {
 		container.executors().network.execute(() -> {
-			String failure = null;
-			NotificationMode mode = null;
 			try {
 				JsonObject global = new RoomApi(container.api()).pushRules().objectOr("global", null);
-				mode = NotificationMode.of(global, room.roomId);
-				Logger.i(TAG, "notifications of " + room.roomId + " are " + mode + "; the mention rules of the account: " + describeMentionRules(global));
+				container.executors().db.execute(() -> ru.rezvorck.valence.data.PushRuleModes.store(container.database(), global));
+				Logger.i(TAG, "notifications of " + room.roomId + " are " + NotificationMode.of(global, room.roomId) + "; the mention rules of the account: " + describeMentionRules(global));
+				then.accept(global);
 			} catch (IOException | RuntimeException e) {
 				Logger.w(TAG, "the push rules could not be read", e);
-				failure = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+				if (failure != null) {
+					failure.accept(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+				}
 			}
-			NotificationMode found = mode;
-			String error = failure;
-			container.executors().postToMain(() -> {
-				if (activity.isDestroyed() || activity.isFinishing()) {
-					return;
-				}
-				if (found == null) {
-					if (!quiet) {
-						Toast.makeText(activity, activity.getString(R.string.room_request_failed, error), Toast.LENGTH_LONG).show();
-					}
-				} else {
-					then.accept(found);
-				}
-			});
 		});
 	}
 
 	private static void apply(Activity activity, AppContainer container, RoomEntity room, NotificationMode mode) {
-		container.executors().network.execute(() -> {
-			int done;
-			try {
-				RoomApi api = new RoomApi(container.api());
-				JsonObject global = api.pushRules().objectOr("global", null);
-				for (NotificationMode.Change change : NotificationMode.changes(global, room.roomId, mode)) {
-					if (change.put()) {
-						api.putPushRule(change.kind(), change.ruleId(), change.conditions(), change.actions());
-					} else {
-						api.deletePushRule(change.kind(), change.ruleId());
+		container.executors().db.execute(() -> {
+			JsonObject stored = ru.rezvorck.valence.data.PushRuleModes.global(container.database());
+			container.executors().network.execute(() -> {
+				int done;
+				try {
+					RoomApi api = new RoomApi(container.api());
+					JsonObject global = stored != null ? stored : api.pushRules().objectOr("global", null);
+					for (NotificationMode.Change change : NotificationMode.changes(global, room.roomId, mode)) {
+						if (change.put()) {
+							api.putPushRule(change.kind(), change.ruleId(), change.conditions(), change.actions());
+						} else {
+							api.deletePushRule(change.kind(), change.ruleId());
+						}
 					}
-				}
 
-				java.util.List<String> off = NotificationMode.disabledMentionRules(global);
-				for (String rule : off) {
-					api.enablePushRule("override", rule, true);
-				}
-				if (!off.isEmpty()) {
-					Logger.i(TAG, "the mention rules switched back on: " + off);
-				}
-				Logger.i(TAG, "notifications of " + room.roomId + ": " + mode);
-				done = switch (mode) {
-					case ALL -> R.string.notify_set_all;
-					case MENTIONS -> R.string.notify_set_mentions;
-					default -> R.string.notify_set_mute;
-				};
-			} catch (Exception e) {
-				Logger.w(TAG, "the notification mode could not be changed", e);
-				done = 0;
-				String error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-				container.executors().postToMain(() -> {
-					if (!activity.isDestroyed() && !activity.isFinishing()) {
-						Toast.makeText(activity, activity.getString(R.string.room_request_failed, error), Toast.LENGTH_LONG).show();
+					java.util.List<String> off = NotificationMode.disabledMentionRules(global);
+					for (String rule : off) {
+						api.enablePushRule("override", rule, true);
 					}
-				});
-			}
-			if (done != 0) {
-				int text = done;
-				container.executors().postToMain(() -> {
-					if (!activity.isDestroyed() && !activity.isFinishing()) {
-						Toast.makeText(activity, text, Toast.LENGTH_SHORT).show();
+					if (!off.isEmpty()) {
+						Logger.i(TAG, "the mention rules switched back on: " + off);
 					}
-				});
-			}
+					Logger.i(TAG, "notifications of " + room.roomId + ": " + mode);
+					try {
+						JsonObject fresh = api.pushRules().objectOr("global", null);
+						container.executors().db.execute(() -> ru.rezvorck.valence.data.PushRuleModes.store(container.database(), fresh));
+					} catch (IOException | RuntimeException e) {
+						Logger.w(TAG, "the push rules could not be re-read after the change", e);
+					}
+					done = switch (mode) {
+						case ALL -> R.string.notify_set_all;
+						case MENTIONS -> R.string.notify_set_mentions;
+						default -> R.string.notify_set_mute;
+					};
+				} catch (Exception e) {
+					Logger.w(TAG, "the notification mode could not be changed", e);
+					done = 0;
+					String error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+					container.executors().postToMain(() -> {
+						if (!activity.isDestroyed() && !activity.isFinishing()) {
+							Toast.makeText(activity, activity.getString(R.string.room_request_failed, error), Toast.LENGTH_LONG).show();
+						}
+					});
+				}
+				if (done != 0) {
+					int text = done;
+					container.executors().postToMain(() -> {
+						if (!activity.isDestroyed() && !activity.isFinishing()) {
+							Toast.makeText(activity, text, Toast.LENGTH_SHORT).show();
+						}
+					});
+				}
+			});
 		});
 	}
 

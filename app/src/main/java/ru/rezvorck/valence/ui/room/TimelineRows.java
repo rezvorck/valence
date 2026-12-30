@@ -718,10 +718,12 @@ public final class TimelineRows {
 					message.threadCount = count;
 					message.threadSender = sender;
 					message.threadSnippet = snippet;
+					message.signature = signature(message);
 				} else if (row instanceof Poll poll) {
 					poll.threadCount = count;
 					poll.threadSender = sender;
 					poll.threadSnippet = snippet;
+					poll.signature = signature(poll);
 				}
 			}
 		}

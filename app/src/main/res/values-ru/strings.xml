@@ -711,6 +711,7 @@
 	<string name="stickers_pick_archive">Стикерпак из архива (.zip)</string>
 	<string name="stickers_searching">Ищем…</string>
 	<string name="stickers_not_found">Ничего не найдено</string>
+	<string name="stickers_pack_unknown">Пак этого стикера не установлен — найдите его в поиске</string>
 	<string name="stickers_failed">Не получилось получить стикеры: %1$s</string>
 	<string name="stickers_add_button">Добавить (%1$d)</string>
 	<string name="stickers_adding">Добавляем… %1$d из %2$d</string>
